@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shop (Preview) | Pistachio House</title>
+<meta name="description" content="Preview shop for baklava and gift boxes shipped from Pistachio House in West Bloomfield, MI. Not live — placeholder prices.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#70822b">
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="shop.css">
+</head><body class="shop-page">
+<div class="preview-banner" role="status">Preview only — this is not the live site. Prices, weights and shipping rates are placeholders. Payments are not enabled.</div>
+<header class="nav"><a href="index.html" class="logo"><img src="images/logo-transparent.png" alt="Pistachio House" width="800" height="222"></a>
+<button class="burger" aria-label="Menu" onclick="document.body.classList.toggle('open')">☰</button>
+<nav><a href="index.html#about">About</a><a href="index.html#menu">Menu</a><a href="shop.html" aria-current="page">Shop</a><a href="index.html#gallery">Gallery</a><a href="custom-cakes.html">Custom Cakes</a><a href="index.html#orders">Orders</a><a href="index.html#visit">Visit</a><a href="index.html#contact">Contact</a><a class="nav-order" href="#cart">Cart <span id="cart-count" class="cart-count">0</span></a></nav></header>
+
+<section class="shop-hero wrap">
+<p class="eyebrow">Ship nationwide (lower 48)</p>
+<h1>Baklava &amp; Gift Boxes</h1>
+<p>We ship baklava and boxed sweets or gift boxes only. Shipping is estimated by package weight and distance from our shop in West Bloomfield, MI (ZIP 48322). Orders over <b>$150</b> ship free. We ship Monday through Wednesday only, by 2-day service. We do not ship to Alaska, Hawaii, Puerto Rico or other U.S. territories.</p>
+</section>
+
+<section class="wrap shop-main">
+<div class="shop-grid" id="product-grid"></div>
+
+<aside id="cart" class="cart-panel">
+<h2>Your cart</h2>
+<div id="cart-items" class="cart-items"><p class="cart-empty">Your cart is empty.</p></div>
+<div class="ship-box">
+<h3>Shipping estimate</h3>
+<p class="hint">Enter a U.S. ZIP code. Estimates use 2026 UPS 2nd Day Air daily rates from 48322, plus a 34.25% air fuel surcharge (as of Nov 2026) and a $7 residential surcharge. This is a preview, not a live carrier quote.</p>
+<label class="fg">Destination ZIP
+<input id="ship-zip" type="text" inputmode="numeric" maxlength="10" placeholder="e.g. 60614" autocomplete="postal-code">
+</label>
+<p id="ship-status" class="ship-status" role="status" aria-live="polite"></p>
+</div>
+<div class="totals" id="totals" hidden>
+<div class="tot"><span>Subtotal</span><span id="tot-sub">$0.00</span></div>
+<div class="tot"><span>Shipping</span><span id="tot-ship">—</span></div>
+<div class="tot grand"><span>Total</span><span id="tot-all">—</span></div>
+</div>
+<div class="checkout-box">
+<p class="hint">PayPal and Venmo checkout will be connected after the PayPal Business account is set up. Buttons below are placeholders and will not charge a card.</p>
+<div id="paypal-placeholder" class="pay-placeholders">
+<button type="button" class="pay-btn pay-paypal" disabled>PayPal <span>(preview)</span></button>
+<button type="button" class="pay-btn pay-venmo" disabled>Venmo <span>(preview)</span></button>
+</div>
+<p class="ship-note">Ships Mon–Wed only, by 2-day. Lower 48 states only.</p>
+</div>
+</aside>
+</section>
+
+<footer><img class="foot-logo" src="images/logo-transparent.png" alt="Pistachio House" width="800" height="222"><br>© <span id="y"></span> Pistachio House · pistachiohouse.net<br>6275 Haggerty Rd, West Bloomfield, MI 48322 · <a href="tel:+12483139914">(248) 313-9914</a><br>Mon – Sat 10:00 AM – 8:00 PM · Sunday 10:00 AM – 7:00 PM</footer>
+<script src="shop.js"></script>
+</body></html>
