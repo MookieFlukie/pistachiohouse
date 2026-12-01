@@ -1,8 +1,10 @@
 # Photo credits
 
-All photos are from [Pexels](https://www.pexels.com) and used under the
+Most photos on the live site are from [Pexels](https://www.pexels.com) and used under the
 [Pexels License](https://www.pexels.com/license/): free for commercial use, attribution not required.
 They were resized and compressed to WebP (quality 80) for the web. The About photo is also cropped.
+
+The shop preview on this branch also uses one Wikimedia Commons photo under CC BY-SA 4.0 (see below).
 
 | File | Subject | Photographer | Source page |
 |---|---|---|---|
@@ -19,3 +21,9 @@ They were resized and compressed to WebP (quality 80) for the web. The About pho
 ## Owner photos
 
 Custom cake photos and the cake reel under `images/made-cake*` and `images/made-cakes-reel*` are provided by Pistachio House and are not from Pexels.
+
+## Shop preview photo (this branch only)
+
+| File | Subject | Photographer | Source / license |
+|---|---|---|---|
+| images/shop-birdnest-baklava.webp | Bird's nest baklava (Osh Bulbul) | Oleg Yunakov | https://commons.wikimedia.org/wiki/File:Osh_Bulbul_or_bird%27s_nest_baklava.jpg — [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) (resized and compressed to WebP) |

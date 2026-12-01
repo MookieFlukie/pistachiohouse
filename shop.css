@@ -50,3 +50,4 @@
 @media(max-width:560px){
 .shop-grid{grid-template-columns:1fr}
 }
+.shop-credit{margin:8px 0 40px;grid-column:1/-1}

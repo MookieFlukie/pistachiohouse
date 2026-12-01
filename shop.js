@@ -5,9 +5,9 @@
   });
 
   var PRODUCTS = [
-    { id: 'assorted-baklava', name: 'Assorted Baklava with Pistachio', price: 35, weightLb: 2, image: 'images/gallery-baklava-tray.webp', alt: 'Pistachio baklava squares', desc: 'Layers of flaky pastry, filled with chopped nuts, with at least one line of pistachio.' },
-    { id: 'pistachio-baklava', name: 'Pistachio Baklava', price: 37, weightLb: 2, image: 'images/gallery-baklava-tray.webp', alt: 'Pistachio baklava', desc: 'Layers of flaky pastry filled with crushed pistachios and sweet syrup, cut into squares.' },
-    { id: 'dubai-baklava', name: 'Dubai Chocolate Baklava', price: 45, weightLb: 2, image: 'images/gallery-baklava-tray.webp', alt: 'Baklava with pistachios', desc: 'Layers of flaky pastry, nuts, and rich chocolate filling, with chopped pistachios.' },
+    { id: 'assorted-baklava', name: 'Assorted Baklava with Pistachio', price: 40, weightLb: 2, image: 'images/gallery-baklava-tray.webp', alt: 'Pistachio baklava squares', desc: 'Layers of flaky pastry, filled with chopped nuts, with at least one line of pistachio.' },
+    { id: 'pistachio-baklava', name: 'Pistachio Baklava', price: 42, weightLb: 2, image: 'images/gallery-baklava-tray.webp', alt: 'Pistachio baklava', desc: 'Layers of flaky pastry filled with crushed pistachios and sweet syrup, cut into squares.' },
+    { id: 'dubai-baklava', name: 'Dubai Chocolate Baklava', price: 50, weightLb: 2, image: 'images/shop-birdnest-baklava.webp', alt: "Bird's nest baklava with nuts in a kataifi nest", desc: 'Layers of flaky pastry, nuts, and rich chocolate filling, with chopped pistachios.' },
     { id: 'gift-box', name: 'Dessert Gift Box', price: 40, weightLb: 1.5, image: 'images/gallery-gift-box.webp', alt: 'Box of assorted sweets', desc: 'A boxed assortment of sweets, packed for gifting. Contents may vary.' }
   ];
   var PACKING_LB = 0.5;
