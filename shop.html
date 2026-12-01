@@ -15,7 +15,7 @@
 <section class="shop-hero wrap">
 <p class="eyebrow">Ship nationwide (lower 48)</p>
 <h1>Baklava &amp; Gift Boxes</h1>
-<p>We ship baklava and boxed sweets or gift boxes only. Shipping is estimated by package weight and distance from our shop in West Bloomfield, MI (ZIP 48322). Orders over <b>$150</b> ship free. We ship Monday through Wednesday only, by 2-day service. We do not ship to Alaska, Hawaii, Puerto Rico or other U.S. territories.</p>
+<p>We ship baklava and boxed sweets or gift boxes only. Shipping is estimated by package weight and distance from our shop in West Bloomfield, MI (ZIP 48322). Orders over <b>$150</b> ship free to closer destinations (UPS zones 2–5). West Coast and other far zones (6–8) still pay shipping. We quote the cheaper of UPS 2nd Day Air and USPS Priority Mail Express, and ship Monday through Wednesday only. Packages ship without cold packs. We do not ship to Alaska, Hawaii, Puerto Rico or other U.S. territories. Item prices, packed weights, box sizes, and the Dessert Gift Box contents and price are placeholders — Joe still needs to provide the final figures.</p>
 </section>
 
 <section class="wrap shop-main">
@@ -26,7 +26,7 @@
 <div id="cart-items" class="cart-items"><p class="cart-empty">Your cart is empty.</p></div>
 <div class="ship-box">
 <h3>Shipping estimate</h3>
-<p class="hint">Enter a U.S. ZIP code. Estimates use 2026 UPS 2nd Day Air daily rates from 48322, plus a 34.25% air fuel surcharge (as of Nov 2026) and a $7 residential surcharge. This is a preview, not a live carrier quote.</p>
+<p class="hint">Enter a U.S. ZIP code. The estimate compares 2026 UPS 2nd Day Air daily rates from 48322 (plus a 34.25% air fuel surcharge as of Nov 2026 and a $7 residential surcharge) with USPS Priority Mail Express retail rates, and quotes the cheaper service. Free shipping over $150 applies only to UPS zones 2–5. This is a preview, not a live carrier quote. Prices, packed weights, and box sizes are placeholders.</p>
 <label class="fg">Destination ZIP
 <input id="ship-zip" type="text" inputmode="numeric" maxlength="10" placeholder="e.g. 60614" autocomplete="postal-code">
 </label>
@@ -35,6 +35,8 @@
 <div class="totals" id="totals" hidden>
 <div class="tot"><span>Subtotal</span><span id="tot-sub">$0.00</span></div>
 <div class="tot"><span>Shipping</span><span id="tot-ship">—</span></div>
+<div class="tot"><span>Sales tax</span><span id="tot-tax">—</span></div>
+<p class="tax-note" id="tax-note"></p>
 <div class="tot grand"><span>Total</span><span id="tot-all">—</span></div>
 </div>
 <div class="checkout-box">
@@ -43,7 +45,7 @@
 <button type="button" class="pay-btn pay-paypal" disabled>PayPal <span>(preview)</span></button>
 <button type="button" class="pay-btn pay-venmo" disabled>Venmo <span>(preview)</span></button>
 </div>
-<p class="ship-note">Ships Mon–Wed only, by 2-day. Lower 48 states only.</p>
+<p class="ship-note">Ships Mon–Wed only, by 2-day, without cold packs. Lower 48 states only.</p>
 </div>
 </aside>
 <p class="c credit shop-credit">Dubai Chocolate Baklava photo: Oleg Yunakov, <a href="https://commons.wikimedia.org/wiki/File:Osh_Bulbul_or_bird%27s_nest_baklava.jpg" target="_blank" rel="noopener">Wikimedia Commons</a> (CC BY-SA 4.0). Other product photos: Pexels.</p>

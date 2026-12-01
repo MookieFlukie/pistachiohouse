@@ -2,7 +2,7 @@
 
 Pistachio House can stay on the existing free GitHub Pages site and add a Shop page for baklava and boxed sweets / gift boxes only. This is a plan for that, not a live change.
 
-**Joe’s rules:** only baklava and boxed sweets or gift boxes ship; rates by weight and distance; free shipping over $150; ship Mon–Wed only, by 2-day; lower 48 states only (no AK/HI). Payment choice: Venmo through PayPal Business (account not created yet).
+**Joe’s rules:** only baklava and boxed sweets or gift boxes ship; rates by weight and distance; free shipping over $150 for closer zones only (see below); ship Mon–Wed only, by 2-day; lower 48 states only (no AK/HI); no cold packs. Payment choice: Venmo through PayPal Business (account not created yet).
 
 ## Recommendation
 
@@ -23,7 +23,7 @@ The Shop preview on this branch is a working model of that approach. Payments ar
 
 - **Monthly fee:** $0 (no setup fee).
 - **Transaction fee:** PayPal Checkout and Pay with Venmo are **3.49% + $0.49** per domestic U.S. transaction (fixed fee is $0.49 USD). ([PayPal merchant fees, updated Nov 4, 2026](https://www.paypal.com/us/business/paypal-business-fees); [Venmo for Business](https://www.paypal.com/us/business/accept-payments/accept-venmo))
-- **Shipping:** you publish a table by billable weight and zone from 48322 (for example UPS 2nd Day Air). Not a live carrier quote. Free-over-$150 and lower-48 rules are easy to encode.
+- **Shipping:** you publish a table by billable weight and zone from 48322. The preview quotes the cheaper of UPS 2nd Day Air (daily rate plus fuel and residential surcharges) and USPS Priority Mail Express (retail). Not a live carrier quote. Free-over-$150 (zones 2–5 only) and lower-48 rules are easy to encode.
 - **Venmo:** yes, for U.S. merchants / U.S. buyers, after PayPal Business is set up. Buyers need the Venmo app.
 - **Tradeoff:** you (or we) maintain the rate table and pack-and-ship yourself. No inventory or label dashboard unless you add one later (Pirate Ship, a UPS account, etc. — optional, not required to launch).
 
@@ -54,39 +54,51 @@ The Shop preview on this branch is a working model of that approach. Payments ar
 
 ## Approximate 2-day shipping rates (from 48322)
 
-“2-day” usually means **UPS 2nd Day Air** (or FedEx 2Day). **USPS Priority Mail is 1–3 days, not a 2-day guarantee.** USPS Priority Mail Express is overnight to 2-day and is priced higher.
+The Shop preview, **per order**, compares two 2-day services and quotes the **cheaper** one, naming the service that was picked:
 
-**UPS 2nd Day Air, 2026 daily rates** (zones 2–8, before fuel and surcharges), compiled from the UPS 2026 Rate and Service Guide (Daily Rates, updated Sep 7, 2026), as tabulated by [D’Arrigo Consulting, Nov 17, 2026](https://www.darrigoconsulting.com/blog/ups-2nd-day-air-cost). Official charts: [UPS Daily Rates](https://www.ups.com/us/en/support/shipping-support/shipping-costs-rates/daily-rates).
+1. **UPS 2nd Day Air, 2026 daily rates** (zones 2–8, before fuel and surcharges), compiled from the UPS 2026 Rate and Service Guide (Daily Rates, updated Sep 7, 2026), as tabulated by [D’Arrigo Consulting, Nov 17, 2026](https://www.darrigoconsulting.com/blog/ups-2nd-day-air-cost). Official charts: [UPS Daily Rates](https://www.ups.com/us/en/support/shipping-support/shipping-costs-rates/daily-rates). The estimate adds the weekly **domestic air fuel surcharge 34.25%** (as of Nov 2, 2026; check [UPS fuel surcharges](https://www.ups.com/us/en/support/shipping-support/shipping-costs-rates/fuel-surcharges) before you ship) and a **$7 residential** surcharge.
+2. **USPS Priority Mail Express retail** (overnight to 2-day), Notice 123 effective Oct 4, 2026. No fuel or residential surcharge is added to the published retail rate. ([USPS Notice 123](https://pe.usps.com/TEXT/DMM300/Notice123.htm); [retail CSV](https://www.usps.com/business/prices/2026/s-pme-retail.csv))
 
-| Billable weight | Nearby (zone 2) | Mid (zone 5) | West Coast (zone 8) |
+**USPS Priority Mail (ordinary) is 1–3 days and is not used**, because it is not a 2-day guarantee.
+
+The preview uses the existing state-to-UPS-zone table for both carriers. Official UPS and USPS zone charts from 48322 can differ slightly on some ZIP codes; this is a preview, not a live carrier quote, and does not include account discounts or dimensional weight (box sizes are still placeholders).
+
+| Billable weight | Nearby (zone 2) UPS base / UPS with fees / USPS | Mid (zone 5) UPS base / UPS with fees / USPS | West Coast (zone 8) UPS base / UPS with fees / USPS |
 |---|---|---|---|
-| 1 lb | $27.13 | $35.76 | $46.67 |
-| 2 lb | $27.97 | $38.53 | $56.32 |
-| 5 lb | $30.16 | $54.97 | $83.33 |
-| 10 lb | $35.54 | $80.67 | $128.87 |
+| 1 lb | $27.13 / $43.42 / **$37.75 USPS** | $35.76 / $55.01 / **$53.85 USPS** | $46.67 / $69.65 / **$65.15 USPS** |
+| 2 lb | $27.97 / $44.55 / **$38.95 USPS** | $38.53 / $58.73 / $62.20 UPS | $56.32 / $82.61 / **$74.80 USPS** |
+| 5 lb | $30.16 / $47.49 / **$43.50 USPS** | $54.97 / $80.80 / $91.30 UPS | $83.33 / $118.87 / **$107.80 USPS** |
+| 10 lb | $35.54 / $54.71 / $64.00 UPS | $80.67 / $115.30 / $132.95 UPS | $128.87 / $180.01 / **$155.55 USPS** |
 
-Add-ons that often apply: weekly **domestic air fuel surcharge 34.25%** (as of Nov 2, 2026, per the same write-up; check [UPS fuel surcharges](https://www.ups.com/us/en/support/shipping-support/shipping-costs-rates/fuel-surcharges) before you ship), and a **$7 residential** surcharge. Example: a 2 lb box to California is about $56.32 × 1.3425 + $7 ≈ **$83**. The Shop preview includes those add-ons in the estimate.
+(Cheaper service in **bold** in the examples above. Nearby light packages often favor USPS once UPS fuel and residential fees are included; some mid-zone boxes still favor UPS; West Coast packages often favor USPS.)
 
-**USPS Priority Mail Express retail** (true 1–2 day), Notice 123 effective Oct 4, 2026: 1 lb is $37.30 (zone 1) to $65.15 (zone 8); 5 lb is $40.25 to $107.80. ([USPS Notice 123](https://pe.usps.com/TEXT/DMM300/Notice123.htm); [retail CSV](https://www.usps.com/business/prices/2026/s-pme-retail.csv))
+**Free shipping over $150 applies only to closer zones.** The preview cutoff is **UPS zones 2–5 free**, and **zones 6–8 paid**, including the West Coast (CA, OR, WA), Texas, Florida, and the mountain states in those zones. A 5 lb West Coast 2-day shipment can still run about $80–$120, so advertising free 2-day to California on a $150 order would wipe out the margin. Example: a $214 cart (11 lb billable) ships free to Detroit or Chicago (zones 2–3) but pays the cheaper service to Dallas (zone 6, USPS $153.50) or Los Angeles (zone 8, USPS $166.90).
 
-**Free shipping over $150:** on a 5 lb West Coast order, 2-day can run about $80–$120 after fuel and residential fees. That is worth deciding on before you advertise it.
+**No cold packs.** Packages ship at room temperature. Baklava is treated as shelf-stable in this preview, so packing weight does not include ice or insulation.
 
-## What Joe needs to sign up for and decide
+## Michigan sales tax (6%)
+
+Michigan’s rate is **6%**, with no local sales tax. The preview adds a sales-tax line and applies the current rules below. These shop items currently show **$0.00 tax**. Joe should confirm with his accountant before going live.
+
+**Out-of-state shipments:** Michigan tax is not due when the customer receives the goods outside Michigan. Sales are sourced to the place where the purchaser (or the purchaser’s designee) receives the product, not to the shop just because the carrier picks up in West Bloomfield. ([MCL 205.69](http://www.legislature.mi.gov/mileg.aspx?page=getObject&objectName=mcl-205-69)) Shipments the business delivers to an out-of-state purchaser are deducted as interstate commerce; keep the shipping records. (Michigan Treasury [Form 5099 instructions](https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/MTO/TY2026/5099_inst.pdf), interstate commerce line.) The destination state may impose its own use tax; this preview does not collect other states’ tax (that would depend on nexus there).
+
+**Food taxability:** “Food and food ingredients” are generally exempt. “Prepared food” is taxable, but **bakery items sold without eating utensils** are excluded from prepared food. The statute’s bakery examples include pastries, cakes, bars, and cookies. ([MCL 205.54g](http://www.legislature.mi.gov/mileg.aspx?page=getObject&objectName=mcl-205-54g); [Revenue Administrative Bulletin 2026-2](https://www.michigan.gov/taxes/rep-legal/rab/2026-revenue-administrative-bulletins/revenue-administrative-bulletin-2026-2), approved Jan 29, 2026, replacing RAB 2024-13.) Candy is also generally treated as food in Michigan, and preparations that contain flour are not “candy.” Baklava and similar boxed sweets shipped without utensils are treated as exempt bakery items in this preview, including for Michigan ZIP codes. The 6% rate would apply only to taxable goods received in Michigan (for example, if a future item is prepared food, or if utensils are provided with the sale).
+
+## Placeholders Joe still needs to provide
+
+These figures in the Shop preview are clearly marked as placeholders and are **not** final:
+
+1. **Selling prices** for each shippable item (preview prices started from the earlier menu CSV, then +$5 on baklava).
+2. **Packed weight** of each box (preview uses 1.5–2 lb plus a 0.5 lb packing allowance, and does not include cold packs).
+3. **Box sizes** (length, width, height). Carriers bill dimensional weight if a box is large and light; the preview cannot apply dim weight until dimensions are provided.
+4. **Dessert Gift Box contents and price** (no official list or price is on file).
+
+## What Joe needs to sign up for
 
 **Sign up (no paid platform required for the recommended path):**
 
 1. Finish the **PayPal Business** account (name, phone, debit card — already started). That is what unlocks Venmo at online checkout.
 2. In the PayPal Developer dashboard, create an app and copy the **live client ID** (and a sandbox ID for testing).
 3. Optional later, not required to launch the site: a **UPS or USPS account** (or a free label tool such as Pirate Ship) to buy 2-day labels at the counter or online.
-
-**Decide before going live:**
-
-1. The exact **shippable item list**, **selling prices**, and **packed weight** of each box (the preview uses placeholder prices from the earlier menu CSV and placeholder weights of 1.5–2 lb plus 0.5 lb packing).
-2. **Box dimensions** (length, width, height) — carriers bill dimensional weight if the box is large and light.
-3. Whether **cold packs** (or other insulation) are needed in warm months. Baklava is usually shelf-stable; confirm. Cold packs add weight and may change the box size.
-4. Which **2-day service** to sell: UPS 2nd Day Air (typical) vs USPS Priority Mail Express (usually more expensive).
-5. Whether **free shipping over $150** still uses 2-day to the West Coast, or a cap / upgraded threshold.
-6. **Sales tax** (Michigan origin; possibly other states if sales grow).
-7. What is actually in the **Dessert Gift Box**, and its price (no official price on file).
 
 See the Shop preview (`shop.html` on this branch) for a working cart and ZIP estimator. It is not on the live site.
