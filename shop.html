@@ -26,11 +26,13 @@
 <div id="cart-items" class="cart-items"><p class="cart-empty">Your cart is empty.</p></div>
 <div class="ship-box">
 <h3>Shipping estimate</h3>
-<p class="hint">Enter a U.S. ZIP code. The estimate compares 2026 UPS 2nd Day Air daily rates from 48322 (plus a 34.25% air fuel surcharge as of Nov 2026 and a $7 residential surcharge, using dimensional weight L×W×H/139 when it is higher than packed weight) with USPS Priority Mail Express retail rates (actual packed weight only for these box sizes, which are under 1 cubic foot). Each item is quoted as its own box, and we pick the cheaper service. Free shipping over $150 applies only to UPS zones 2–5. This is a preview, not a live carrier quote.</p>
+<p class="hint">Enter a U.S. ZIP code. The estimate quotes the cheaper of UPS 2nd Day Air and USPS Priority Mail Express from 48322, using discounted Pirate Ship rates (UPS, with fuel and residential fees included) and USPS Commercial rates. A single item ships in its own box. Two or more ship together in the smallest stock carton that holds them, and bigger orders split into more cartons. Free shipping over $150 applies only to UPS zones 2–5. This is a preview, not a live carrier quote.</p>
+<p class="box-note assumption-note"><strong>Assumptions for Joe to confirm:</strong> the carton sizes, how boxes stack inside them, and carton weights (2 lb per Small, 4 lb per Large, plus about 0.5 lb of fill and the carton itself) are estimates. Rates for other ZIP codes may differ by a few dollars.</p>
 <label class="fg">Destination ZIP
 <input id="ship-zip" type="text" inputmode="numeric" maxlength="10" placeholder="e.g. 60614" autocomplete="postal-code">
 </label>
 <p id="ship-status" class="ship-status" role="status" aria-live="polite"></p>
+<ul id="pack-detail" class="pack-detail"></ul>
 </div>
 <div class="totals" id="totals" hidden>
 <div class="tot"><span>Subtotal</span><span id="tot-sub">$0.00</span></div>
@@ -40,11 +42,13 @@
 <div class="tot grand"><span>Total</span><span id="tot-all">—</span></div>
 </div>
 <div class="checkout-box">
-<p class="hint">PayPal and Venmo checkout will be connected after the PayPal Business account is set up. Buttons below are placeholders and will not charge a card.</p>
-<div id="paypal-placeholder" class="pay-placeholders">
+<p class="hint">PayPal and Venmo buttons are shown so we can test them, but <strong>payments are turned off in this preview</strong>. Clicking a button will not create an order or charge anyone.</p>
+<div id="paypal-buttons" class="paypal-buttons"></div>
+<div id="paypal-placeholder" class="pay-placeholders" hidden>
 <button type="button" class="pay-btn pay-paypal" disabled>PayPal <span>(preview)</span></button>
 <button type="button" class="pay-btn pay-venmo" disabled>Venmo <span>(preview)</span></button>
 </div>
+<p id="pay-note" class="pay-note" role="status" aria-live="polite"></p>
 <p class="ship-note">Ships Mon–Wed only, by 2-day, without cold packs. Lower 48 states only.</p>
 </div>
 </aside>
@@ -52,5 +56,6 @@
 </section>
 
 <footer><img class="foot-logo" src="images/logo-transparent.png" alt="Pistachio House" width="800" height="222"><br>© <span id="y"></span> Pistachio House · pistachiohouse.net<br>6275 Haggerty Rd, West Bloomfield, MI 48322 · <a href="tel:+12483139914">(248) 313-9914</a><br>Mon – Sat 10:00 AM – 8:00 PM · Sunday 10:00 AM – 7:00 PM</footer>
+<script src="paypal-config.js"></script>
 <script src="shop.js"></script>
 </body></html>

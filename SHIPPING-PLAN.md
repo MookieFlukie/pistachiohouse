@@ -2,7 +2,7 @@
 
 Pistachio House can stay on the existing free GitHub Pages site and add a Shop page for baklava and boxed sweets / gift boxes only. This is a plan for that, not a live change.
 
-**Joe’s rules:** only baklava and boxed sweets or gift boxes ship; two box sizes (Small 10×14×4 in at $39, Large 14×18×4 in at $60, same price for every kind); rates by packed weight, box size, and distance; free shipping over $150 for closer zones only (see below); ship Mon–Wed only, by 2-day; lower 48 states only (no AK/HI); no cold packs. Payment choice: Venmo through PayPal Business (account not created yet).
+**Joe’s rules:** only baklava and boxed sweets or gift boxes ship; two box sizes (Small 10×14×4 in at $39, Large 14×18×4 in at $60, same price for every kind); two or more items ship together in one carton; rates by packed weight, box size, and distance; free shipping over $150 for closer zones only (see below); ship Mon–Wed only, by 2-day; lower 48 states only (no AK/HI); no cold packs. Payment choice: Venmo through PayPal Business (account not created yet).
 
 ## Recommendation
 
@@ -23,9 +23,9 @@ The Shop preview on this branch is a working model of that approach. Payments ar
 
 - **Monthly fee:** $0 (no setup fee).
 - **Transaction fee:** PayPal Checkout and Pay with Venmo are **3.49% + $0.49** per domestic U.S. transaction (fixed fee is $0.49 USD). ([PayPal merchant fees, updated Nov 4, 2026](https://www.paypal.com/us/business/paypal-business-fees); [Venmo for Business](https://www.paypal.com/us/business/accept-payments/accept-venmo))
-- **Shipping:** you publish a table by billable weight and zone from 48322. The preview quotes the cheaper of UPS 2nd Day Air (daily rate plus fuel and residential surcharges) and USPS Priority Mail Express (retail). Not a live carrier quote. Free-over-$150 (zones 2–5 only) and lower-48 rules are easy to encode.
+- **Shipping:** you publish a table by billable weight and zone from 48322. The preview quotes the cheaper of UPS 2nd Day Air and USPS Priority Mail Express using discounted Pirate Ship / USPS Commercial rates (see below). Not a live carrier quote. Free-over-$150 (zones 2–5 only) and lower-48 rules are easy to encode.
 - **Venmo:** yes, for U.S. merchants / U.S. buyers, after PayPal Business is set up. Buyers need the Venmo app.
-- **Tradeoff:** you (or we) maintain the rate table and pack-and-ship yourself. No inventory or label dashboard unless you add one later (Pirate Ship, a UPS account, etc. — optional, not required to launch).
+- **Tradeoff:** you (or we) maintain the rate table and pack-and-ship yourself. No inventory or label dashboard unless you add one later. Pirate Ship (free) or PayPal Shipping Center (free) would be the label tools to use.
 
 ### 2. Shopify Starter or Buy Button
 
@@ -52,25 +52,61 @@ The Shop preview on this branch is a working model of that approach. Payments ar
 - **Shipping:** Stripe does not calculate carrier rates. You would still build a table or use another app.
 - **Tradeoff:** slightly lower card fees than PayPal, but it fails the Venmo requirement.
 
-## Approximate 2-day shipping rates (from 48322)
+## Discounted 2-day label rates (from 48322)
 
-The Shop preview, **per order**, compares two 2-day services and quotes the **cheaper** one, naming the service that was picked:
+The preview quotes, **per package**, the cheaper of two 2-day services and shows which was picked: **UPS 2nd Day Air** and **USPS Priority Mail Express**. Joe asked for 2-day service only, so the preview does not switch to anything slower (see the Priority Mail note below).
 
-1. **UPS 2nd Day Air, 2026 daily rates** (zones 2–8, before fuel and surcharges), compiled from the UPS 2026 Rate and Service Guide (Daily Rates, updated Sep 7, 2026), as tabulated by [D’Arrigo Consulting, Nov 17, 2026](https://www.darrigoconsulting.com/blog/ups-2nd-day-air-cost). Official charts: [UPS Daily Rates](https://www.ups.com/us/en/support/shipping-support/shipping-costs-rates/daily-rates). The estimate adds the weekly **domestic air fuel surcharge 34.25%** (as of Nov 2, 2026; check [UPS fuel surcharges](https://www.ups.com/us/en/support/shipping-support/shipping-costs-rates/fuel-surcharges) before you ship) and a **$7 residential** surcharge.
-2. **USPS Priority Mail Express retail** (overnight to 2-day), Notice 123 effective Oct 4, 2026. No fuel or residential surcharge is added to the published retail rate. ([USPS Notice 123](https://pe.usps.com/TEXT/DMM300/Notice123.htm); [retail CSV](https://www.usps.com/business/prices/2026/s-pme-retail.csv))
+Rates below come from public information only. No account was created and nothing was bought. Research date: Dec 1, 2026.
 
-**USPS Priority Mail (ordinary) is 1–3 days and is not used**, because it is not a 2-day guarantee.
+### Pirate Ship vs PayPal Shipping (public information only)
 
-The preview uses the existing state-to-UPS-zone table for both carriers. Official UPS and USPS zone charts from 48322 can differ slightly on some ZIP codes; this is a preview, not a live carrier quote, and does not include account discounts.
+| | Pirate Ship | PayPal Shipping Center |
+|---|---|---|
+| Cost to use | Free: no monthly fee, label fee, markup, or minimum. You pay only for labels. ([Pirate Ship support, Jun 2026](https://support.pirateship.com/en/articles/1067822-how-much-does-pirate-ship-cost)) | Free: no separate fees. Charges come only from carriers, paid through your PayPal account. ([PayPal Help](https://www.paypal.com/us/cshelp/article/what-is-the-paypal-shipping-center--help1066)) |
+| Carriers | USPS and UPS | USPS, UPS, DHL Express (no FedEx) |
+| UPS 2nd Day Air discount | "Up to 75%" off UPS daily rates. Rates include fuel, residential, and delivery-area surcharges. ([Pirate Ship UPS surcharges, Aug 2026](https://support.pirateship.com/en/articles/5604750-all-the-ups-surcharges); [2nd Day Air page](https://www.pirateship.com/ups/2nd-day-air)) | "Up to 82%" off UPS daily rates for U.S. shipments, a maximum, not a promised rate. ([AfterShip comparison, Oct 2026](https://www.aftership.com/blog/shippo-vs-paypal-shipping)) PayPal does not publish whether fuel and residential fees are included. |
+| USPS Priority Mail Express | Rates "below Commercial" for the lower 48. The public calculator showed exactly the USPS Commercial price for 48322. ([Pirate Ship PME page](https://www.pirateship.com/usps/priority-mail-express)) | USPS Commercial rates "plus additional savings" on Priority Mail Express. ([PayPal Shipping Center help](https://help.paypal.shipstation.com/hc/en-us/articles/29802478459035-USPS-Rate-Changes-2025)) |
+| Public rate tool | **Yes.** A rate calculator on [pirateship.com/rates](https://www.pirateship.com/rates) works with no login: it takes origin and destination ZIP, box size, and weight, and shows UPS 2nd Day Air and PME prices. | **No.** Rates appear only after you log in and press "Calculate rates." No public table or calculator. |
+| UPS dimensional weight | Pirate Ship applies UPS dim weight whenever dim > actual, with no 1 cu ft minimum, and its support article says UPS domestic uses a **166** divisor. The calculator confirmed it: a 10×14×4 in, 2 lb box priced the same as a plain 4 lb box (560/166 = 3.4, rounded up to 4). ([Pirate Ship DIM article, Jul 2026](https://support.pirateship.com/en/articles/4442356-what-is-dimensional-dim-weight-pricing)) | Not documented on PayPal's own pages. PayPal and ShipStation say only that carriers bill dim weight when it is higher and that you must enter dimensions. UPS's own 2026 guide uses **139** for daily rates, so PayPal's UPS rates (discounts off daily rates) probably use 139. That would bill the same Small box at 5 lb, not 4 lb. This is unverified. |
+| USPS dimensional weight | Over 1 cu ft only, L×W×H / **139**. | Over 1 cu ft only, with a $1.50 fee for missing or wrong dimensions on packages over 1 cu ft or longer than 22 in. |
+| USPS nonstandard fees (Priority Mail / PME) | $4.50 if longest side 22–30 in, $21 if over 30 in, $35 if over 2 cu ft. ([Pirate Ship, Jun 2026](https://support.pirateship.com/en/articles/6020265-usps-nonstandard-fees)) | $4 / $15 / $30 (page dated Jan 2025, likely stale). ([ShipStation help](https://help.paypal.shipstation.com/hc/en-us/articles/29802478459035-USPS-Rate-Changes-2025)) |
 
-| Billable weight | Nearby (zone 2) UPS base / UPS with fees / USPS | Mid (zone 5) UPS base / UPS with fees / USPS | West Coast (zone 8) UPS base / UPS with fees / USPS |
-|---|---|---|---|
-| 1 lb | $27.13 / $43.42 / **$37.75 USPS** | $35.76 / $55.01 / **$53.85 USPS** | $46.67 / $69.65 / **$65.15 USPS** |
-| 2 lb | $27.97 / $44.55 / **$38.95 USPS** | $38.53 / $58.73 / $62.20 UPS | $56.32 / $82.61 / **$74.80 USPS** |
-| 5 lb | $30.16 / $47.49 / **$43.50 USPS** | $54.97 / $80.80 / $91.30 UPS | $83.33 / $118.87 / **$107.80 USPS** |
-| 10 lb | $35.54 / $54.71 / $64.00 UPS | $80.67 / $115.30 / $132.95 UPS | $128.87 / $180.01 / **$155.55 USPS** |
+**Verdict: use Pirate Ship's numbers.** It is the only one of the two with checkable public prices, it is free, its UPS price includes fuel and residential fees, and its UPS dim divisor (166) is looser than UPS's own 139, so heavy but airy cartons bill fewer pounds. PayPal Shipping Center is also free and may match or beat it, but nothing public lets us prove that. Both give USPS Commercial or better on PME, so the USPS side is the same either way. Whichever Joe uses to buy labels later, the preview rates are a fair planning number. To confirm PayPal, Joe (with his OK) would price the same boxes inside his PayPal account's "Calculate rates" screen.
 
-(Cheaper service in **bold** in the examples above. Nearby light packages often favor USPS once UPS fuel and residential fees are included; some mid-zone boxes still favor UPS; West Coast packages often favor USPS.)
+Because UPS 2nd Day Air through Pirate Ship is far cheaper than PME (a Small to Chicago is $17.31 vs $38.45), **UPS wins nearly every quote.** PME still wins nothing in the tested cases, but the code compares both for every package and will pick PME if it is ever cheaper.
+
+### Where the preview numbers come from
+
+| Piece | Source | Exact or estimate |
+|---|---|---|
+| UPS 2nd Day Air price by billable lb and zone | Pirate Ship's public rate calculator, run from ZIP 48322 on Dec 1, 2026, with one sample ZIP per zone | **Estimate for other ZIPs.** Exact only for the sampled ZIPs. About 20 validation quotes using real box and carton dimensions matched the interpolated table to within 2¢. |
+| USPS PME price by lb and zone | [USPS Commercial price file](https://www.usps.com/business/prices/2026/s-pme-com.csv), final rates dated Sep 14, 2026 | Exact for the zone. Pirate Ship's calculator shows the same figure. Real label prices could be a little lower (Pirate Ship says "below Commercial"). |
+| Zones | The existing state-to-zone table (one zone per state) | **Estimate.** Real UPS and USPS zones vary by ZIP. For example, Atlanta and New York price differently in the UPS data. The preview uses the higher of the two for zone 5. |
+| Dim-weight divisors | UPS 166 (Pirate Ship, measured), USPS 139 over 1,728 cu in | Divisor 139 for UPS would apply if Joe buys UPS labels at UPS daily rates. |
+
+UPS 2nd Day Air price table used in the preview (all-in, includes fuel and residential; sample ZIPs: zone 2 Detroit 48201, zone 3 Chicago 60614, zone 4 Chicago/New York, zone 5 higher of New York and Atlanta, zone 6 Dallas 75201, zone 7 Phoenix 85001, zone 8 Los Angeles 90210). Between rows, prices are interpolated by billable pound.
+
+| Billable lb | Zone 2 | Zone 3 | Zone 4 | Zone 5 | Zone 6 | Zone 7 | Zone 8 |
+|---|---|---|---|---|---|---|---|
+| 1 | $13.98 | $15.82 | $15.82 | $15.82 | $13.87 | $14.41 | $14.53 |
+| 2 | $13.98 | $15.82 | $15.82 | $15.82 | $14.64 | $15.34 | $14.75 |
+| 3 | $14.36 | $16.46 | $16.46 | $17.09 | $19.30 | $21.50 | $22.61 |
+| 4 | $14.67 | $17.31 | $17.31 | $19.56 | $21.60 | $23.80 | $26.40 |
+| 5 | $14.98 | $18.38 | $18.38 | $20.47 | $22.50 | $26.80 | $29.94 |
+| 6 | $16.39 | $20.48 | $20.48 | $25.96 | $36.06 | $37.72 | $39.34 |
+| 8 | $17.75 | $22.78 | $22.78 | $29.45 | $41.77 | $43.67 | $45.59 |
+| 10 | $19.10 | $25.08 | $25.08 | $32.91 | $47.43 | $49.62 | $51.83 |
+| 15 | $22.47 | $30.82 | $30.82 | $41.12 | $61.57 | $64.48 | $67.42 |
+| 20 | $25.86 | $36.56 | $36.56 | $49.02 | $75.74 | $79.34 | $83.03 |
+| 25 | $29.25 | $41.78 | $41.78 | $56.91 | $89.88 | $94.20 | $98.62 |
+| 30 | $32.63 | $47.01 | $47.01 | $64.81 | $104.05 | $109.06 | $114.23 |
+| 32 | $33.98 | $49.10 | $49.10 | $67.97 | $109.70 | $115.00 | $120.46 |
+
+USPS PME uses the 1–40 lb Commercial table in `shop.js` (for example 2 lb: zone 2 $34.61, zone 3 $38.45, zone 8 $66.29; 4 lb: $37.37, $44.33, $85.74). PME also adds the nonstandard fees above, which matter for the 24×18×12 in carton (volume 3 cu ft, longest side 24 in).
+
+**What is needed to confirm the estimates:** Joe creates a free Pirate Ship account (with his OK, nothing was signed up for here) and prices real labels, or checks the same boxes in PayPal Shipping. The calculator needs only a ZIP code, so any destination ZIP can be checked now at [pirateship.com/rates](https://www.pirateship.com/rates).
+
+**FYI: USPS Priority Mail (not Express).** Pirate Ship's calculator shows it is much cheaper on single boxes, because Priority Mail Cubic pricing is dimension-based. A 10×14×4 in Small was $8.47 to Detroit, $9.07 to Chicago, $12.91 to Dallas, and $15.31 to Los Angeles, and a Large was $11.75 to Chicago and $25.51 to Los Angeles. It is 1–3 days with no 2-day guarantee, so it is **not used**, per Joe's rule of 2-day only. It is not always cheaper: a 3-Large carton to Los Angeles was $88.58 by Priority Mail vs $79.91 by UPS 2nd Day Air.
 
 ### Box sizes, prices, and dimensional weight
 
@@ -79,29 +115,87 @@ Joe provided two sizes, used for every shippable item (baklava and the dessert g
 | Size | Dimensions | Price | Packed weight (Joe) | Weight used in quotes |
 |---|---|---|---|---|
 | Small | 10×14×4 in (560 cu in) | $39 | about 1–2 lb | **2 lb** |
-| Large | 14×18×4 in (1008 cu in) | $60 | about 3–4 lb | **4 lb** |
+| Large | 14×18×4 in (1,008 cu in) | $60 | about 3–4 lb | **4 lb** |
 
-Billable weight is **max(actual packed weight, dimensional weight)** where the carrier applies dim weight:
+Billable weight is **max(actual weight rounded up, dimensional weight)**:
 
-- **UPS 2nd Day Air (daily rates):** dim weight = L×W×H / 139, rounded up. Small = 560/139 = 4.03 → **5 lb**. Large = 1008/139 = 7.25 → **8 lb**. So UPS bills **5 lb for Small** and **8 lb for Large** (dim is higher than packed weight).
-- **USPS Priority Mail Express retail:** dim weight (L×W×H / 166) applies only to packages **over 1 cubic foot** (1,728 cu in). Both boxes are under that (560 and 1,008), so USPS bills **actual packed weight only** (2 lb Small, 4 lb Large).
+- **UPS 2nd Day Air (Pirate Ship rates):** dim weight = L×W×H / **166**, rounded up. Small = 560/166 = 3.4 → **4 lb**. Large = 1,008/166 = 6.1 → **7 lb**. (At UPS's own daily-rate divisor of 139 these would be 5 lb and 8 lb.)
+- **USPS Priority Mail Express:** dim weight = L×W×H / **139**, only for packages **over 1 cubic foot** (1,728 cu in). A single Small or Large box is under that and bills at actual weight. This replaces an earlier draft that used 166 for USPS. The calculator confirmed it (a 17 lb dim-weight carton priced at the 17 lb Commercial rate). Divisor 166 applies only to UPS here.
 
-### Packing assumption (Joe should confirm)
+### Combined packing (carton sizes and weights are assumptions for Joe to confirm)
 
-The preview ships **one box per item**. A quantity of 3 means three separate boxes, each quoted on its own, and the cheaper of UPS and USPS is chosen **per box**. Shipping on the order is the sum of those box quotes. Boxes are not combined into a larger carton. This is a reasonable default until Joe confirms how a multi-item cart should be packed (for example, two Smalls in one Large, or one carrier for the whole order instead of the cheaper service per box).
+Rule: **a lone item ships in its own box. Two or more items ship together in one carton.** The cart picks the smallest stock carton (by volume) that holds everything. If nothing holds it all, it fills the carton that carries the most items per UPS billable pound and repeats with what is left, so large orders split into several cartons. No cold packs.
 
-**Free shipping over $150 applies only to closer zones.** The preview cutoff is **UPS zones 2–5 free**, and **zones 6–8 paid**, including the West Coast (CA, OR, WA), Texas, Florida, and the mountain states in those zones. A single Small ($39) or Large ($60) never reaches the threshold. Three Larges ($180) or four Smalls ($156) ship free to Detroit or Chicago, but still pay to Dallas or Los Angeles — and far-zone 2-day on several dim-weight boxes is expensive (three Larges to Los Angeles is about $294 via USPS in this preview).
+Each Small or Large box is one 4 in layer. A carton is a stack of layers:
 
-**No cold packs.** Packages ship at room temperature. Baklava is treated as shelf-stable in this preview. The 2 lb / 4 lb quote weights are packed weights and do not add a separate packing or ice allowance.
+- A **14×10** footprint holds one Small per layer.
+- An **18×14** footprint holds one box (either size) per layer.
+- A **20×14** footprint holds one Large, or two Smalls side by side, per layer.
+- A **24×18** footprint holds one Large plus one Small, or two Smalls, per layer.
 
-### Example quotes (one box, preview rates)
+| Carton (outer, in) | Uline model | Layers | Max Large | Max Small | UPS dim lb (/166) | USPS dim lb (/139, over 1 cu ft) |
+|---|---|---|---|---|---|---|
+| 14×10×8 | S-4143 | 2 | 0 | 2 | 7 | not applicable (under 1 cu ft) |
+| 18×14×8 | S-4397 | 2 | 2 | 2 | 13 | 15 |
+| 20×14×8 | S-4732 | 2 | 2 | 4 | 14 | 17 |
+| 18×14×12 | S-4183 | 3 | 3 | 3 | 19 | 22 |
+| 20×14×12 | S-4206 | 3 | 3 | 6 | 21 | 25 |
+| 24×18×12 | S-4219 | 3 | 3 (with 3 Small) | 6 | 32 | 38 |
 
-| Destination | Small (USPS 2 lb vs UPS 5 lb) | Large (USPS 4 lb vs UPS 8 lb) | Free shipping? |
-|---|---|---|---|
-| Detroit / Ann Arbor (zone 2) | **USPS $38.95** (UPS $47.49) | **USPS $42.30** (UPS $51.82) | Not on a single item. A $150+ cart (e.g. 3 Large or 4 Small) ships free. |
-| Chicago (zone 3) | **USPS $42.80** (UPS $50.77) | **USPS $50.00** (UPS $60.13) | Same: free only if the cart is over $150. |
-| Dallas (zone 6) | **USPS $67.45** (UPS $102.92) | **USPS $90.30** (UPS $136.11) | Never free (zone 6). 3 Large ≈ $270.90. |
-| Los Angeles (zone 8) | **USPS $74.80** (UPS $118.87) | **USPS $98.10** (UPS $155.55) | Never free (zone 8). 3 Large ≈ $294.30. |
+(Sizes are Uline stock corrugated cartons; model numbers are from [uline.com](https://www.uline.com/Product/AdvSearchResult?keywords=18x14x12) searches on Dec 1, 2026. Any other supplier's equivalent works. Interior size is assumed to equal the listed size, so boxes fit snugly. If Joe uses a slightly bigger carton, dim weight rises.)
+
+**Carton weight (assumption)** = 2 lb per Small + 4 lb per Large + the corrugated carton (about 0.00108 lb per sq in of surface, from Uline's 24×18×12 at about 2.0 lb and 20×16×14 at about 1.8 lb) + 0.5 lb for tape, paper fill, and the label. A 3-Large carton in 18×14×12 is therefore about 13.9 lb actual and bills **19 lb** on UPS (dim) and 22 lb on USPS.
+
+Examples of what the packer does:
+
+| Order | Packing | Actual lb | UPS billable | Chicago quote (UPS) |
+|---|---|---|---|---|
+| 1 Small | own box 10×14×4 | 2 | 4 lb | $17.31 |
+| 1 Large | own box 14×18×4 | 4 | 7 lb | $21.63 |
+| 2 Small | 14×10×8 carton | 5.2 | 7 lb | $21.63 |
+| 1 Large + 1 Small | 18×14×8 carton | 7.6 | 13 lb | $28.52 |
+| 3 Small | 20×14×8 carton | 7.7 | 14 lb | $29.67 |
+| 3 Large | 18×14×12 carton | 13.9 | 19 lb | $35.41 |
+| 3 Large + 3 Small | 24×18×12 carton | 20.5 | 32 lb | $49.10 |
+| 4 Large | 18×14×12 carton (3) + own Large box | 13.9 + 4 | 19 + 7 lb | $57.04 |
+| 10 Small | 20×14×12 carton (6) + 20×14×8 carton (4) | 14 + 9.7 | 21 + 14 lb | $67.27 |
+
+In every case tested, one carton cost less than separate boxes. Three Large boxes shipped separately would be about $64.89 to Chicago vs $35.41 combined.
+
+**Assumptions to confirm:** the carton sizes and layouts, that boxes stack flat with no extra padding, the carton and fill weights, and packed weights of 2 lb and 4 lb. The Shop page shows a small note saying the same. If real cartons or weights differ, billable weight and price change.
+
+**Free shipping over $150 applies only to closer zones.** The preview cutoff is **UPS zones 2–5 free** and **zones 6–8 paid**, including the West Coast (CA, OR, WA), Texas, Florida, and the mountain states. A single Small ($39) or Large ($60) never reaches the threshold. Three Large ($180) ship free to Detroit or Chicago, but still pay about $72.91 to Dallas and $79.91 to Los Angeles.
+
+**No cold packs.** Packages ship at room temperature. Baklava is treated as shelf-stable in this preview.
+
+### Example quotes (preview rates, cheaper service picked per package)
+
+UPS 2nd Day Air won every quote below. The PME price for the same package is in the last column for comparison.
+
+| Order | Destination | Packing | Quote | Winner | Free? | PME price |
+|---|---|---|---|---|---|---|
+| 1 Small ($39) | Detroit (zone 2) | own box | **$14.67** | UPS | No ($39) | $34.61 |
+| | Chicago (zone 3) | own box | **$17.31** | UPS | No | $38.45 |
+| | Dallas (zone 6) | own box | **$21.60** | UPS | No | $58.89 |
+| | Los Angeles (zone 8) | own box | **$26.40** | UPS | No | $66.29 |
+| 1 Large ($60) | Detroit | own box | **$17.07** | UPS | No ($60) | $37.37 |
+| | Chicago | own box | **$21.63** | UPS | No | $44.33 |
+| | Dallas | own box | **$38.92** | UPS | No | $77.59 |
+| | Los Angeles | own box | **$42.47** | UPS | No | $85.74 |
+| 3 Small ($117) | Detroit | 20×14×8 carton | **$21.80** | UPS | No (under $150) | $81.53 |
+| | Chicago | 20×14×8 carton | **$29.67** | UPS | No | $108.96 |
+| | Dallas | 20×14×8 carton | **$58.74** | UPS | No | $165.59 |
+| | Los Angeles | 20×14×8 carton | **$64.30** | UPS | No | $183.68 |
+| 3 Large ($180) | Detroit | 18×14×12 carton | $25.18 | UPS | **Free** (zone 2) | $98.70 |
+| | Chicago | 18×14×12 carton | $35.41 | UPS | **Free** (zone 3) | $136.66 |
+| | Dallas | 18×14×12 carton | **$72.91** | UPS | No (zone 6) | $195.02 |
+| | Los Angeles | 18×14×12 carton | **$79.91** | UPS | No (zone 8) | $216.35 |
+| 3 Small + 3 Large ($297) | Detroit | 24×18×12 carton | $33.98 | UPS | **Free** | $204.66 |
+| | Chicago | 24×18×12 carton | $49.10 | UPS | **Free** | $276.69 |
+| | Dallas | 24×18×12 carton | **$109.70** | UPS | No | $350.38 |
+| | Los Angeles | 24×18×12 carton | **$120.46** | UPS | No | $381.87 |
+
+For comparison, the earlier retail-rate draft quoted a single Small to Chicago at $42.80 and a Large to Los Angeles at $98.10. A free-shipping row shows the quote the shop would have paid, and the customer pays $0.
 
 ## Michigan sales tax (6%)
 
@@ -114,8 +208,21 @@ Michigan’s rate is **6%**, with no local sales tax. The preview adds a sales-t
 ## Placeholders Joe still needs to provide
 
 1. **Dessert Gift Box contents** — the exact assortment is still a placeholder. The gift box uses the same Small ($39) and Large ($60) sizes as the baklava items.
-2. **Confirm the packing assumption** above (one box per item, cheaper service chosen per box).
-3. Packed weights are quoted at the top of the ranges Joe gave (2 lb Small, 4 lb Large). If typical packed weight is often at the low end, quotes could be revisited — dim weight would still set the UPS billable weight at 5 lb / 8 lb.
+2. **Confirm the carton assumptions** above: carton sizes and layouts, carton and fill weight (about 0.5 lb plus the carton), and that boxes stack flat. These are marked as assumptions on the Shop page too.
+3. **Confirm the label tool and rates.** The preview uses Pirate Ship's public calculator numbers (UPS 2nd Day Air) and USPS Commercial rates (PME). Joe should price a few real boxes in a free Pirate Ship account and in PayPal Shipping before launch (neither was opened for this research).
+4. Packed weights are quoted at the top of the ranges Joe gave (2 lb Small, 4 lb Large). Dim weight still sets the UPS billable weight for single boxes (4 lb and 7 lb) and for most cartons.
+
+## Checkout wiring in the preview (payments are off)
+
+The cart loads the PayPal JavaScript SDK with `components=buttons`, `enable-funding=venmo`, and `currency=USD`, using Joe's **live** client ID. The client ID is public and lives in `paypal-config.js`. **The PayPal secret is not in the repo or the page, and is not needed** for a client-side Checkout button. (A later server step to capture payment would need it, kept on a server and never in this repo.)
+
+Because the ID is live and real charges are not approved, **payments are impossible**:
+
+- One flag in `shop.js`, `PAYMENTS_ENABLED = false`, turns charging on. Only Joe's OK should flip it.
+- While it is false, each button's `onClick` returns `actions.reject()`, so PayPal never creates an order, and the page shows "Checkout is in preview: payments are turned off."
+- There is no code that captures an order. `createOrder` is written with the right amount (items + shipping + tax, with the breakdown), but it cannot run while the flag is false.
+
+What renders (tested Dec 1, 2026 in headless Chrome against the preview page, both a desktop and an iPhone user agent): the SDK loaded, and the PayPal, **Venmo**, Pay Later, and Debit or Credit Card buttons all rendered and were reported eligible. Clicking one showed the preview note and opened no PayPal window. Venmo eligibility depends on the buyer's location and device, so this test does not prove a real shopper will see Venmo. The account's business verification (KYB) is not finished, which could affect real payments even though the buttons render. The page falls back to disabled "preview" buttons if the SDK fails to load.
 
 ## What Joe needs to sign up for
 
@@ -123,6 +230,6 @@ Michigan’s rate is **6%**, with no local sales tax. The preview adds a sales-t
 
 1. Finish the **PayPal Business** account (name, phone, debit card — already started). That is what unlocks Venmo at online checkout.
 2. In the PayPal Developer dashboard, create an app and copy the **live client ID** (and a sandbox ID for testing).
-3. Optional later, not required to launch the site: a **UPS or USPS account** (or a free label tool such as Pirate Ship) to buy 2-day labels at the counter or online.
+3. Optional later, not required to launch the site: a free **Pirate Ship** account (or PayPal Shipping, which comes with the PayPal account) to buy the 2-day labels. Nobody has signed up for either yet.
 
 See the Shop preview (`shop.html` on this branch) for a working cart and ZIP estimator. It is not on the live site.
