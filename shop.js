@@ -495,51 +495,125 @@
     document.getElementById('tot-all').textContent = money(sub + result.amount);
   }
 
-  // ---- PayPal / Venmo buttons (PREVIEW: payments are impossible) ----------------------------------
-  // Flip this only after Joe approves real charges. While it is false, onClick always rejects, so no order is created.
-  // Order capture is deliberately not implemented here: it would be added together with Joe's approval.
-  var PAYMENTS_ENABLED = false;
-  var PREVIEW_PAY_NOTE = 'Checkout is in preview: payments are turned off. No order is created and no card or Venmo account is charged.';
+  // ---- PayPal / Venmo checkout ---------------------------------------------------------------------
+  // Client-side only: the page uses the public client ID in paypal-config.js. The PayPal secret is never used here.
+  // Payments went live Dec 2, 2026 with Joe's OK. Set to false to turn the buttons back into a "checkout is paused" note.
+  var PAYMENTS_ENABLED = true;
+  var PAUSED_NOTE = 'Online checkout is paused right now. Please call (248) 313-9914 to order.';
+  var lastOrderZip = null;
   function orderTotals() {
     var r = estimate(zipInput.value);
     if (r.error || r.pending || !r.boxes) return null;
     var sub = subtotal();
     var ship = r.amount;
-    return { sub: sub, ship: ship, total: round2(sub + ship) };
+    return { sub: sub, ship: ship, total: round2(sub + ship), est: r };
   }
   function money2(n) { return round2(n).toFixed(2); }
+  function clip(s, n) { s = String(s); return s.length > n ? s.slice(0, n - 1) + '…' : s; }
   function setPayNote(msg, isErr) {
     var el = document.getElementById('pay-note');
-    el.textContent = msg;
+    el.textContent = msg || '';
     el.className = 'pay-note' + (isErr ? ' err' : '');
   }
   function showPayFallback(why) {
     document.getElementById('paypal-placeholder').hidden = false;
     document.getElementById('paypal-buttons').hidden = true;
-    setPayNote(PREVIEW_PAY_NOTE + (why ? ' (' + why + ')' : ''));
+    setPayNote(PAUSED_NOTE + (why ? ' (' + why + ')' : ''), true);
   }
+  // Items as PayPal shows them to the buyer and to Joe: name + size + dimensions, quantity, unit price.
+  function paypalItems() {
+    return lines().map(function (l) {
+      return {
+        name: clip(l.p.name + ' – ' + l.size.label + ' (' + dimsLabel(l.size) + ')', 127),
+        description: clip(l.size.label + ' box, ' + dimsLabel(l.size), 127),
+        sku: l.p.id + ':' + l.size.id,
+        category: 'PHYSICAL_GOODS',
+        quantity: String(l.q),
+        unit_amount: { currency_code: 'USD', value: money2(l.size.price) }
+      };
+    });
+  }
+  function orderDescription(t) {
+    var items = lines().map(function (l) { return l.q + '× ' + l.p.name + ' ' + l.size.label; }).join(', ');
+    return clip('Pistachio House shop order: ' + items + '. Ship to ZIP ' + t.est.zip + ' via ' + t.est.service + '.', 127);
+  }
+  function orderCustomId(t) {
+    var items = lines().map(function (l) { return l.q + 'x' + l.p.id + ':' + l.size.id; }).join(',');
+    return clip(items + ';zip=' + t.est.zip + ';z' + t.est.zone + ';' + (t.est.service.indexOf('UPS') === 0 ? 'UPS2DA' : 'PMEXP'), 127);
+  }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function showConfirmation(info) {
+    var box = document.getElementById('order-done');
+    box.innerHTML = '';
+    box.appendChild(el('h2', null, 'Thank you! Your order is confirmed.'));
+    box.appendChild(el('p', null, 'Order number: ' + info.id));
+    if (info.capture) box.appendChild(el('p', null, 'Payment ID: ' + info.capture));
+    var ul = el('ul', 'done-items');
+    info.items.forEach(function (it) { ul.appendChild(el('li', null, it)); });
+    box.appendChild(ul);
+    box.appendChild(el('p', null, 'Subtotal ' + info.sub + ' · Shipping ' + info.ship + ' · Total paid ' + info.total));
+    if (info.address) box.appendChild(el('p', null, 'Shipping to: ' + info.address));
+    box.appendChild(el('h3', null, 'What happens next'));
+    var next = el('ul', 'done-next');
+    [
+      'PayPal emails your receipt' + (info.email ? ' to ' + info.email : '') + '.',
+      'We pack your order and ship it by ' + info.service + ' (2-day). We ship Monday through Wednesday only, so your package leaves on the next of those days.',
+      'We email you tracking once it ships. Questions? Call (248) 313-9914 or email pistachiohouse1@gmail.com and mention order ' + info.id + '.'
+    ].forEach(function (t) { next.appendChild(el('li', null, t)); });
+    box.appendChild(next);
+    box.hidden = false;
+    document.getElementById('cart').classList.add('is-done');
+    box.setAttribute('tabindex', '-1');
+    box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    box.focus({ preventScroll: true });
+  }
+  function addressText(ship) {
+    if (!ship || !ship.address) return '';
+    var a = ship.address;
+    return [ship.name && ship.name.full_name, a.address_line_1, a.address_line_2, a.admin_area_2, a.admin_area_1, a.postal_code].filter(Boolean).join(', ');
+  }
+  function zip5(z) { return String(z || '').replace(/\D/g, '').slice(0, 5); }
+
   function initPayPal() {
+    if (!PAYMENTS_ENABLED) { showPayFallback(''); return; }
     var clientId = window.PH_PAYPAL_CLIENT_ID;
     if (!clientId) { showPayFallback('PayPal client ID not loaded'); return; }
     var s = document.createElement('script');
     s.src = 'https://www.paypal.com/sdk/js?client-id=' + encodeURIComponent(clientId) +
       '&components=buttons&enable-funding=venmo&currency=USD&intent=capture';
-    s.onerror = function () { showPayFallback('PayPal SDK did not load'); };
+    s.onerror = function () { showPayFallback('PayPal could not load'); };
     s.onload = function () {
-      if (!window.paypal || !window.paypal.Buttons) { showPayFallback('PayPal SDK unavailable'); return; }
+      if (!window.paypal || !window.paypal.Buttons) { showPayFallback('PayPal is unavailable'); return; }
       try {
         var btns = window.paypal.Buttons({
           style: { layout: 'vertical', shape: 'rect', label: 'pay' },
           onClick: function (data, actions) {
-            if (!PAYMENTS_ENABLED) { setPayNote(PREVIEW_PAY_NOTE); return actions.reject(); }
-            if (!orderTotals()) { setPayNote('Add an item and a valid ZIP first.', true); return actions.reject(); }
+            setPayNote('');
+            if (!PAYMENTS_ENABLED) { setPayNote(PAUSED_NOTE, true); return actions.reject(); }
+            if (!lines().length) { setPayNote('Add an item to your cart first.', true); return actions.reject(); }
+            if (!orderTotals()) {
+              var r = estimate(zipInput.value);
+              setPayNote(r.error || 'Enter your 5-digit shipping ZIP code above so we can quote shipping, then pay.', true);
+              return actions.reject();
+            }
             return actions.resolve();
           },
           createOrder: function (data, actions) {
             var t = orderTotals();
-            if (!PAYMENTS_ENABLED || !t) return Promise.reject(new Error('payments disabled'));
+            if (!PAYMENTS_ENABLED || !t) return Promise.reject(new Error('Cart or ZIP is not ready'));
+            lastOrderZip = t.est.zip;
             return actions.order.create({
+              intent: 'CAPTURE',
               purchase_units: [{
+                description: orderDescription(t),
+                custom_id: orderCustomId(t),
+                invoice_id: 'PH-' + Date.now().toString(36).toUpperCase(),
+                items: paypalItems(),
                 amount: {
                   currency_code: 'USD', value: money2(t.total),
                   breakdown: {
@@ -547,19 +621,76 @@
                     shipping: { currency_code: 'USD', value: money2(t.ship) }
                   }
                 }
-              }]
+              }],
+              application_context: {
+                brand_name: 'Pistachio House',
+                shipping_preference: 'GET_FROM_FILE',
+                user_action: 'PAY_NOW'
+              }
             });
           },
-          onApprove: function () { setPayNote(PREVIEW_PAY_NOTE); },
-          onCancel: function () { setPayNote(PREVIEW_PAY_NOTE); },
-          onError: function () { setPayNote(PREVIEW_PAY_NOTE); }
+          onApprove: function (data, actions) {
+            setPayNote('Checking your order…');
+            // Make sure the shipping address PayPal has matches the ZIP we quoted, before any money moves.
+            return actions.order.get().then(function (order) {
+              var pu = (order.purchase_units || [])[0] || {};
+              var addr = pu.shipping && pu.shipping.address;
+              if (!addr || addr.country_code !== 'US') {
+                setPayNote('We only ship to addresses in the lower 48 U.S. states. You have not been charged. Choose a U.S. shipping address in PayPal and try again.', true);
+                return;
+              }
+              var q = estimate(addr.postal_code);
+              if (q.error) {
+                setPayNote('We cannot ship to that address (' + q.error + ') You have not been charged.', true);
+                return;
+              }
+              if (zip5(addr.postal_code) !== zip5(lastOrderZip || zipInput.value)) {
+                setPayNote('The shipping ZIP on your PayPal address (' + zip5(addr.postal_code) + ') is different from the ZIP we quoted shipping for (' + zip5(lastOrderZip || zipInput.value) + '). You have not been charged. Enter the ZIP you want to ship to in the cart, then pay again and choose that address.', true);
+                return;
+              }
+              setPayNote('Completing your payment…');
+              return actions.order.capture().then(function (cap) {
+                var cpu = (cap.purchase_units || [])[0] || {};
+                var pay = cpu.payments && cpu.payments.captures && cpu.payments.captures[0];
+                if (!pay || pay.status === 'DECLINED' || cap.status !== 'COMPLETED') {
+                  setPayNote('Your payment is not complete yet (status: ' + (pay ? pay.status : cap.status) + '). Please check your PayPal account or call (248) 313-9914 before trying again.', true);
+                  return;
+                }
+                var estNow = estimate(addr.postal_code);
+                var shipAmt = pu.amount && pu.amount.breakdown && pu.amount.breakdown.shipping ? Number(pu.amount.breakdown.shipping.value) : 0;
+                var subAmt = pu.amount && pu.amount.breakdown && pu.amount.breakdown.item_total ? Number(pu.amount.breakdown.item_total.value) : 0;
+                var items = (pu.items || []).map(function (it) { return it.quantity + ' × ' + it.name; });
+                showConfirmation({
+                  id: cap.id,
+                  capture: pay.id,
+                  items: items,
+                  sub: money(subAmt),
+                  ship: shipAmt ? money(shipAmt) : 'Free',
+                  total: pay.amount ? '$' + pay.amount.value : money(subAmt + shipAmt),
+                  address: addressText(cpu.shipping || pu.shipping),
+                  email: cap.payer && cap.payer.email_address,
+                  service: estNow.service || 'UPS 2nd Day Air'
+                });
+                cart = {};
+                saveCart();
+                renderCart();
+                setPayNote('');
+              });
+            }).catch(function (err) {
+              // A declined funding source can be retried inside PayPal; anything else is shown plainly.
+              var issue = err && err.details && err.details[0] && err.details[0].issue;
+              if (issue === 'INSTRUMENT_DECLINED' && actions.restart) { return actions.restart(); }
+              setPayNote('We could not finish your payment. If you were charged, PayPal will email you; otherwise nothing was taken. Please try again or call (248) 313-9914.', true);
+            });
+          },
+          onCancel: function () { setPayNote('Checkout cancelled. You have not been charged. Your cart is still here.'); },
+          onError: function () { setPayNote('Something went wrong with PayPal. You have not been charged unless PayPal emails you a receipt. Please try again or call (248) 313-9914.', true); }
         });
-        if (btns.isEligible && !btns.isEligible()) { showPayFallback('PayPal buttons are not eligible in this browser'); return; }
+        if (btns.isEligible && !btns.isEligible()) { showPayFallback('PayPal is not available in this browser'); return; }
         btns.render('#paypal-buttons').then(function () {
           document.getElementById('paypal-placeholder').hidden = true;
-          setPayNote(PREVIEW_PAY_NOTE);
-        }).catch(function () { showPayFallback('PayPal buttons did not render'); });
-      } catch (e) { showPayFallback('PayPal buttons did not render'); }
+        }).catch(function () { showPayFallback('PayPal could not load'); });
+      } catch (e) { showPayFallback('PayPal could not load'); }
     };
     document.head.appendChild(s);
   }

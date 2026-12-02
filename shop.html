@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Shop (Preview) | Pistachio House</title>
-<meta name="description" content="Preview shop for baklava shipped from Pistachio House in West Bloomfield, MI. Not the live site.">
-<meta name="robots" content="noindex,nofollow">
+<title>Shop Baklava | Pistachio House</title>
+<meta name="description" content="Order Pistachio House baklava online and have it shipped 2-day anywhere in the lower 48. Pay with PayPal or Venmo.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#70822b">
 <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="shop.css">
 </head><body class="shop-page">
-<div class="preview-banner" role="status">Preview only — this is not the live site. Shipping rates are estimates, not live carrier quotes. Payments are not enabled.</div>
 <header class="nav"><a href="index.html" class="logo"><img src="images/logo-transparent.png" alt="Pistachio House" width="800" height="222"></a>
 <button class="burger" aria-label="Menu" onclick="document.body.classList.toggle('open')">☰</button>
 <nav><a href="index.html#about">About</a><a href="index.html#menu">Menu</a><a href="shop.html" aria-current="page">Shop</a><a href="index.html#gallery">Gallery</a><a href="custom-cakes.html">Custom Cakes</a><a href="index.html#orders">Orders</a><a href="index.html#visit">Visit</a><a href="index.html#contact">Contact</a><a class="nav-order" href="#cart">Cart <span id="cart-count" class="cart-count">0</span></a></nav></header>
@@ -22,11 +20,12 @@
 <div class="shop-grid" id="product-grid"></div>
 
 <aside id="cart" class="cart-panel">
+<div id="order-done" class="order-done" role="status" hidden></div>
 <h2>Your cart</h2>
 <div id="cart-items" class="cart-items"><p class="cart-empty">Your cart is empty.</p></div>
 <div class="ship-box">
 <h3>Shipping estimate</h3>
-<p class="hint">Enter a U.S. ZIP code. The estimate quotes the cheaper of UPS 2nd Day Air and USPS Priority Mail Express from 48322, using discounted Pirate Ship rates (UPS, with fuel and residential fees included) and USPS Commercial rates. A single item ships in its own box. Two or more ship together in the smallest stock carton that holds them, and bigger orders split into more cartons. Free shipping over $150 applies only to UPS zones 2–5. This is a preview, not a live carrier quote.</p>
+<p class="hint">Enter a U.S. ZIP code. The estimate quotes the cheaper of UPS 2nd Day Air and USPS Priority Mail Express from 48322, using discounted Pirate Ship rates (UPS, with fuel and residential fees included) and USPS Commercial rates. A single item ships in its own box. Two or more ship together in the smallest stock carton that holds them, and bigger orders split into more cartons. Free shipping over $150 applies only to UPS zones 2–5. The shipping price shown is the price you pay.</p>
 <label class="fg">Destination ZIP
 <input id="ship-zip" type="text" inputmode="numeric" maxlength="10" placeholder="e.g. 60614" autocomplete="postal-code">
 </label>
@@ -39,12 +38,9 @@
 <div class="tot grand"><span>Total</span><span id="tot-all">—</span></div>
 </div>
 <div class="checkout-box">
-<p class="hint">PayPal and Venmo buttons are shown so we can test them, but <strong>payments are turned off in this preview</strong>. Clicking a button will not create an order or charge anyone.</p>
+<p class="hint">Enter your shipping ZIP above, then pay with PayPal or Venmo. The shipping address on your PayPal or Venmo account must be in that same ZIP.</p>
 <div id="paypal-buttons" class="paypal-buttons"></div>
-<div id="paypal-placeholder" class="pay-placeholders" hidden>
-<button type="button" class="pay-btn pay-paypal" disabled>PayPal <span>(preview)</span></button>
-<button type="button" class="pay-btn pay-venmo" disabled>Venmo <span>(preview)</span></button>
-</div>
+<div id="paypal-placeholder" class="pay-placeholders" hidden><p>Online checkout is unavailable right now. Please call <a href="tel:+12483139914">(248) 313-9914</a> to order.</p></div>
 <p id="pay-note" class="pay-note" role="status" aria-live="polite"></p>
 <p class="ship-note">Ships Mon–Wed only, by 2-day, without cold packs. Lower 48 states only.</p>
 </div>
