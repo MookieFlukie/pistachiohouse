@@ -197,25 +197,23 @@ UPS 2nd Day Air won every quote below. The PME price for the same package is in 
 
 For comparison, the earlier retail-rate draft quoted a single Small to Chicago at $42.80 and a Large to Los Angeles at $98.10. A free-shipping row shows the quote the shop would have paid, and the customer pays $0.
 
-## Michigan sales tax (6%)
+## Sales tax
 
-Michigan’s rate is **6%**, with no local sales tax. The preview adds a sales-tax line and applies the current rules below. These shop items currently show **$0.00 tax**. Joe should confirm with his accountant before going live.
+No sales tax is charged on any order, including shipments to Michigan (Joe, Dec 1, 2026). Cart and checkout totals are items plus shipping only, with no tax line, and the PayPal amount breakdown is the same.
 
-**Out-of-state shipments:** Michigan tax is not due when the customer receives the goods outside Michigan. Sales are sourced to the place where the purchaser (or the purchaser’s designee) receives the product, not to the shop just because the carrier picks up in West Bloomfield. ([MCL 205.69](http://www.legislature.mi.gov/mileg.aspx?page=getObject&objectName=mcl-205-69)) Shipments the business delivers to an out-of-state purchaser are deducted as interstate commerce; keep the shipping records. (Michigan Treasury [Form 5099 instructions](https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/MTO/TY2026/5099_inst.pdf), interstate commerce line.) The destination state may impose its own use tax; this preview does not collect other states’ tax (that would depend on nexus there).
-
-**Food taxability:** “Food and food ingredients” are generally exempt. “Prepared food” is taxable, but **bakery items sold without eating utensils** are excluded from prepared food. The statute’s bakery examples include pastries, cakes, bars, and cookies. ([MCL 205.54g](http://www.legislature.mi.gov/mileg.aspx?page=getObject&objectName=mcl-205-54g); [Revenue Administrative Bulletin 2026-2](https://www.michigan.gov/taxes/rep-legal/rab/2026-revenue-administrative-bulletins/revenue-administrative-bulletin-2026-2), approved Jan 29, 2026, replacing RAB 2024-13.) Candy is also generally treated as food in Michigan, and preparations that contain flour are not “candy.” Baklava shipped without utensils is treated as an exempt bakery item in this preview, including for Michigan ZIP codes. The 6% rate would apply only to taxable goods received in Michigan (for example, if a future item is prepared food, or if utensils are provided with the sale).
+Joe may still want to confirm that business treatment with his accountant; tax is not collected at checkout.
 
 ## Confirmed by Joe (Dec 1, 2026)
 
 - **Box sizes and packed weights:** Small 10×14×4 in at 2 lb ($39) and Large 14×18×4 in at 4 lb ($60), for every baklava item.
 - **Carton packing:** the stock carton sizes, how Small and Large boxes stack inside them, and carton weights (2 lb per Small + 4 lb per Large + the carton and about 0.5 lb of fill).
 - The Dessert Gift Box was removed from the shop (Joe, Dec 1, 2026). The shop sells baklava only.
+- **Sales tax:** none on any order, Michigan included. The shop has no tax line.
 
 ## Still open
 
 1. **Confirm the label tool and rates.** The preview uses Pirate Ship's public calculator numbers (UPS 2nd Day Air) and USPS Commercial rates (PME). Joe should price a few real boxes in a free Pirate Ship account and in PayPal Shipping before launch (neither was opened for this research).
 2. **Payments** stay off (`PAYMENTS_ENABLED = false`) until Joe approves real charges. The PayPal Business account's KYB is also unfinished.
-3. Sales-tax treatment should be confirmed with Joe's accountant before going live.
 
 ## Checkout wiring in the preview (payments are off)
 
@@ -225,7 +223,7 @@ Because the ID is live and real charges are not approved, **payments are impossi
 
 - One flag in `shop.js`, `PAYMENTS_ENABLED = false`, turns charging on. Only Joe's OK should flip it.
 - While it is false, each button's `onClick` returns `actions.reject()`, so PayPal never creates an order, and the page shows "Checkout is in preview: payments are turned off."
-- There is no code that captures an order. `createOrder` is written with the right amount (items + shipping + tax, with the breakdown), but it cannot run while the flag is false.
+- There is no code that captures an order. `createOrder` is written with the right amount (items + shipping, with the breakdown), but it cannot run while the flag is false.
 
 What renders (tested Dec 1, 2026 in headless Chrome against the preview page, both a desktop and an iPhone user agent): the SDK loaded, and the PayPal, **Venmo**, Pay Later, and Debit or Credit Card buttons all rendered and were reported eligible. Clicking one showed the preview note and opened no PayPal window. Venmo eligibility depends on the buyer's location and device, so this test does not prove a real shopper will see Venmo. The account's business verification (KYB) is not finished, which could affect real payments even though the buttons render. The page falls back to disabled "preview" buttons if the SDK fails to load.
 

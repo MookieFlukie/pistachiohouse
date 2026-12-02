@@ -52,7 +52,6 @@
 }
 .shop-credit{margin:8px 0 40px;grid-column:1/-1}
 
-.tax-note{margin:0 0 4px;font-size:.78rem;opacity:.75;line-height:1.4}
 .box-note{font-size:.8rem;opacity:.7;margin:0}
 
 .size-picker{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 2px}

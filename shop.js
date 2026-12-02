@@ -22,9 +22,6 @@
   var USPS_DIM_MIN_CUIN = 1728;
   var FREE_SHIP = 150;
   var FREE_ZONE_MAX = 5; // UPS zones 2–5 can ship free over $150; zones 6–8 always pay
-  var MI_TAX_RATE = 0.06;
-  // Bakery items sold without eating utensils are generally exempt from Michigan sales tax (RAB 2026-2).
-  var BAKERY_ITEMS_TAXABLE_IN_MI = false;
   // Stock corrugated cartons (Uline model numbers), confirmed by Joe on Dec 1, 2026. Each layer is one 4 in tall box.
   // layout: how one layer is used: 'small' = one Small only; 'single' = one box of either size;
   // 'double' = one Large or two Smalls side by side; 'mixed' = one Large plus one Small, or two Smalls.
@@ -325,17 +322,6 @@
   function quotePackage(p, zone) {
     return cheaperQuote(upsBillableLb(p), uspsBillableLb(p), zone, p);
   }
-  function salesTax(sub, state) {
-    if (!state) return { amount: 0, note: 'Sales tax depends on the destination ZIP.' };
-    if (state !== 'MI') {
-      return { amount: 0, note: 'No Michigan sales tax — this shipment is received outside Michigan. Destination-state use tax is not collected in this preview.' };
-    }
-    if (!BAKERY_ITEMS_TAXABLE_IN_MI) {
-      return { amount: 0, note: 'No Michigan sales tax on these bakery items when sold without eating utensils (RAB 2026-2). The 6% rate would apply only to taxable goods received in Michigan.' };
-    }
-    var amount = Math.round(sub * MI_TAX_RATE * 100) / 100;
-    return { amount: amount, note: 'Michigan 6% sales tax on goods received in Michigan.' };
-  }
   function estimate(zip) {
     var digits = String(zip || '').replace(/\D/g, '');
     if (digits.length > 0 && digits.length < 5) return { error: 'Enter a 5-digit U.S. ZIP code.' };
@@ -349,9 +335,8 @@
     var zone = STATE_ZONE[state];
     if (!zone) return { error: 'We could not estimate a zone for that ZIP yet. Please call (248) 313-9914.' };
     var sub = subtotal();
-    var tax = salesTax(sub, state);
     var pack = packCart();
-    if (sub <= 0 || !pack.length) return { error: 'Add an item to your cart to see a shipping estimate.', state: state, zip: digits, zone: zone, tax: tax };
+    if (sub <= 0 || !pack.length) return { error: 'Add an item to your cart to see a shipping estimate.', state: state, zip: digits, zone: zone };
     var boxQuotes = pack.map(function (p) { return quotePackage(p, zone); });
     var amount = round2(boxQuotes.reduce(function (s, q) { return s + q.amount; }, 0));
     var upsTotal = round2(boxQuotes.reduce(function (s, q) { return s + q.ups; }, 0));
@@ -363,7 +348,7 @@
     var free = sub >= FREE_SHIP && zone <= FREE_ZONE_MAX;
     return {
       zip: digits, state: state, zone: zone, sub: sub, boxes: pack, boxQuotes: boxQuotes,
-      free: free, tax: tax, service: service, amount: free ? 0 : amount,
+      free: free, service: service, amount: free ? 0 : amount,
       ups: upsTotal, usps: uspsTotal, quoted: amount
     };
   }
@@ -471,7 +456,6 @@
     var result = estimate(zipInput.value);
     var totals = document.getElementById('totals');
     var sub = subtotal();
-    var taxNote = document.getElementById('tax-note');
     if (sub > 0) {
       totals.hidden = false;
       document.getElementById('tot-sub').textContent = money(sub);
@@ -481,10 +465,8 @@
     shipStatus.className = 'ship-status';
     shipStatus.textContent = '';
     packDetailEl.innerHTML = '';
-    taxNote.textContent = '';
     if (result.pending) {
       document.getElementById('tot-ship').textContent = 'Enter ZIP';
-      document.getElementById('tot-tax').textContent = 'Enter ZIP';
       document.getElementById('tot-all').textContent = money(sub) + '+';
       return;
     }
@@ -494,13 +476,9 @@
         shipStatus.textContent = result.error;
       }
       document.getElementById('tot-ship').textContent = '—';
-      document.getElementById('tot-tax').textContent = '—';
       document.getElementById('tot-all').textContent = sub > 0 ? money(sub) + '+' : '—';
       return;
     }
-    var taxAmt = result.tax ? result.tax.amount : 0;
-    document.getElementById('tot-tax').textContent = money(taxAmt);
-    taxNote.textContent = result.tax ? result.tax.note : '';
     shipStatus.classList.add('ok');
     var pack = packSummary(result) + '. A lone item ships in its own box and two or more ship together in one carton. No cold packs. Ships Mon–Wed only.';
     packDetailEl.innerHTML = packDetail(result);
@@ -514,7 +492,7 @@
       shipStatus.textContent = far + 'Estimated 2-day shipping to ' + result.zip + ' (' + result.state + ', zone ' + result.zone + '): ' + quoteSentence(result) + ' for ' + pack;
       document.getElementById('tot-ship').textContent = money(result.amount);
     }
-    document.getElementById('tot-all').textContent = money(sub + result.amount + taxAmt);
+    document.getElementById('tot-all').textContent = money(sub + result.amount);
   }
 
   // ---- PayPal / Venmo buttons (PREVIEW: payments are impossible) ----------------------------------
@@ -527,8 +505,7 @@
     if (r.error || r.pending || !r.boxes) return null;
     var sub = subtotal();
     var ship = r.amount;
-    var tax = r.tax ? r.tax.amount : 0;
-    return { sub: sub, ship: ship, tax: tax, total: round2(sub + ship + tax) };
+    return { sub: sub, ship: ship, total: round2(sub + ship) };
   }
   function money2(n) { return round2(n).toFixed(2); }
   function setPayNote(msg, isErr) {
@@ -567,8 +544,7 @@
                   currency_code: 'USD', value: money2(t.total),
                   breakdown: {
                     item_total: { currency_code: 'USD', value: money2(t.sub) },
-                    shipping: { currency_code: 'USD', value: money2(t.ship) },
-                    tax_total: { currency_code: 'USD', value: money2(t.tax) }
+                    shipping: { currency_code: 'USD', value: money2(t.ship) }
                   }
                 }
               }]
