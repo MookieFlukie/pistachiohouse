@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Shop (Preview) | Pistachio House</title>
-<meta name="description" content="Preview shop for baklava and gift boxes shipped from Pistachio House in West Bloomfield, MI. Not live — placeholder prices.">
+<meta name="description" content="Preview shop for baklava and gift boxes shipped from Pistachio House in West Bloomfield, MI. Not the live site.">
 <meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#70822b">
 <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="shop.css">
 </head><body class="shop-page">
-<div class="preview-banner" role="status">Preview only — this is not the live site. Prices, weights and shipping rates are placeholders. Payments are not enabled.</div>
+<div class="preview-banner" role="status">Preview only — this is not the live site. Shipping rates are estimates, not live carrier quotes. Payments are not enabled.</div>
 <header class="nav"><a href="index.html" class="logo"><img src="images/logo-transparent.png" alt="Pistachio House" width="800" height="222"></a>
 <button class="burger" aria-label="Menu" onclick="document.body.classList.toggle('open')">☰</button>
 <nav><a href="index.html#about">About</a><a href="index.html#menu">Menu</a><a href="shop.html" aria-current="page">Shop</a><a href="index.html#gallery">Gallery</a><a href="custom-cakes.html">Custom Cakes</a><a href="index.html#orders">Orders</a><a href="index.html#visit">Visit</a><a href="index.html#contact">Contact</a><a class="nav-order" href="#cart">Cart <span id="cart-count" class="cart-count">0</span></a></nav></header>
@@ -15,7 +15,7 @@
 <section class="shop-hero wrap">
 <p class="eyebrow">Ship nationwide (lower 48)</p>
 <h1>Baklava &amp; Gift Boxes</h1>
-<p>We ship baklava and boxed sweets or gift boxes only. Shipping is estimated by package weight and distance from our shop in West Bloomfield, MI (ZIP 48322). Orders over <b>$150</b> ship free to closer destinations (UPS zones 2–5). West Coast and other far zones (6–8) still pay shipping. We quote the cheaper of UPS 2nd Day Air and USPS Priority Mail Express, and ship Monday through Wednesday only. Packages ship without cold packs. We do not ship to Alaska, Hawaii, Puerto Rico or other U.S. territories. Item prices, packed weights, box sizes, and the Dessert Gift Box contents and price are placeholders — Joe still needs to provide the final figures.</p>
+<p>We ship baklava and boxed sweets or gift boxes only, in two sizes: <b>Small</b> (10×14×4 in, $39) and <b>Large</b> (14×18×4 in, $60). Shipping is estimated from our shop in West Bloomfield, MI (ZIP 48322) using packed weight and box size. Orders over <b>$150</b> ship free to closer destinations (UPS zones 2–5). West Coast and other far zones (6–8) still pay shipping. We quote the cheaper of UPS 2nd Day Air and USPS Priority Mail Express, and ship Monday through Wednesday only. Packages ship without cold packs. We do not ship to Alaska, Hawaii, Puerto Rico or other U.S. territories. Gift box contents are still a placeholder.</p>
 </section>
 
 <section class="wrap shop-main">
@@ -26,7 +26,7 @@
 <div id="cart-items" class="cart-items"><p class="cart-empty">Your cart is empty.</p></div>
 <div class="ship-box">
 <h3>Shipping estimate</h3>
-<p class="hint">Enter a U.S. ZIP code. The estimate compares 2026 UPS 2nd Day Air daily rates from 48322 (plus a 34.25% air fuel surcharge as of Nov 2026 and a $7 residential surcharge) with USPS Priority Mail Express retail rates, and quotes the cheaper service. Free shipping over $150 applies only to UPS zones 2–5. This is a preview, not a live carrier quote. Prices, packed weights, and box sizes are placeholders.</p>
+<p class="hint">Enter a U.S. ZIP code. The estimate compares 2026 UPS 2nd Day Air daily rates from 48322 (plus a 34.25% air fuel surcharge as of Nov 2026 and a $7 residential surcharge, using dimensional weight L×W×H/139 when it is higher than packed weight) with USPS Priority Mail Express retail rates (actual packed weight only for these box sizes, which are under 1 cubic foot). Each item is quoted as its own box, and we pick the cheaper service. Free shipping over $150 applies only to UPS zones 2–5. This is a preview, not a live carrier quote.</p>
 <label class="fg">Destination ZIP
 <input id="ship-zip" type="text" inputmode="numeric" maxlength="10" placeholder="e.g. 60614" autocomplete="postal-code">
 </label>

@@ -5,12 +5,18 @@
   });
 
   var PRODUCTS = [
-    { id: 'assorted-baklava', name: 'Assorted Baklava with Pistachio', price: 40, weightLb: 2, boxSize: 'Placeholder — Joe still needs to provide dimensions', image: 'images/shop-assorted-baklava.webp', imagePos: '50% 8%', alt: 'Assorted baklava and pastries in a foil tray, including pistachio nests, baklava squares, and finger rolls', desc: 'Layers of flaky pastry, filled with chopped nuts, with at least one line of pistachio.' },
-    { id: 'pistachio-baklava', name: 'Pistachio Baklava', price: 42, weightLb: 2, boxSize: 'Placeholder — Joe still needs to provide dimensions', image: 'images/shop-pistachio-baklava.webp', imagePos: '50% 30%', alt: 'Pistachio baklava squares in a foil pan, topped with crushed pistachios', desc: 'Layers of flaky pastry filled with crushed pistachios and sweet syrup, cut into squares.' },
-    { id: 'dubai-baklava', name: 'Dubai Chocolate Baklava', price: 50, weightLb: 2, boxSize: 'Placeholder — Joe still needs to provide dimensions', image: 'images/shop-birds-nest-baklava.webp', alt: "Close-up of pistachio bird's nest baklava with flaky phyllo folded around pistachios", desc: 'Layers of flaky pastry, nuts, and rich chocolate filling, with chopped pistachios.' },
-    { id: 'gift-box', name: 'Dessert Gift Box', price: 40, weightLb: 1.5, boxSize: 'Placeholder — Joe still needs to provide dimensions', image: 'images/shop-gift-box.webp', imagePos: '50% 12%', alt: 'Pistachio House boxed baklava assortment in a labeled foil tray', desc: 'A boxed assortment of sweets, packed for gifting. Contents and price are placeholders — Joe still needs to provide both.' }
+    { id: 'assorted-baklava', name: 'Assorted Baklava with Pistachio', image: 'images/shop-assorted-baklava.webp', imagePos: '50% 8%', alt: 'Assorted baklava and pastries in a foil tray, including pistachio nests, baklava squares, and finger rolls', desc: 'Layers of flaky pastry, filled with chopped nuts, with at least one line of pistachio.' },
+    { id: 'pistachio-baklava', name: 'Pistachio Baklava', image: 'images/shop-pistachio-baklava.webp', imagePos: '50% 30%', alt: 'Pistachio baklava squares in a foil pan, topped with crushed pistachios', desc: 'Layers of flaky pastry filled with crushed pistachios and sweet syrup, cut into squares.' },
+    { id: 'dubai-baklava', name: 'Dubai Chocolate Baklava', image: 'images/shop-birds-nest-baklava.webp', imagePos: 'center', alt: "Close-up of pistachio bird's nest baklava with flaky phyllo folded around pistachios", desc: 'Layers of flaky pastry, nuts, and rich chocolate filling, with chopped pistachios.' },
+    { id: 'gift-box', name: 'Dessert Gift Box', image: 'images/shop-gift-box.webp', imagePos: '50% 12%', alt: 'Pistachio House boxed baklava assortment in a labeled foil tray', desc: 'A boxed assortment of sweets, packed for gifting. Contents may vary — the exact assortment is a placeholder Joe still needs to provide.' }
   ];
-  var PACKING_LB = 0.5; // placeholder packing allowance; no cold packs
+  var SIZES = {
+    small: { id: 'small', label: 'Small', price: 39, packedLb: 2, packedRange: '1–2 lb', L: 10, W: 14, H: 4 },
+    large: { id: 'large', label: 'Large', price: 60, packedLb: 4, packedRange: '3–4 lb', L: 14, W: 18, H: 4 }
+  };
+  var UPS_DIM_DIVISOR = 139;
+  var USPS_DIM_DIVISOR = 166;
+  var USPS_DIM_MIN_CUIN = 1728; // 1 cubic foot; below this, USPS retail uses actual weight only
   var FREE_SHIP = 150;
   var FREE_ZONE_MAX = 5; // UPS zones 2–5 can ship free over $150; zones 6–8 always pay
   var FUEL = 0.3425;
@@ -90,6 +96,7 @@
     [970, 979, 'OR'], [980, 994, 'WA'], [995, 999, 'AK']
   ];
 
+  var CART_KEY = 'ph-cart-v2';
   var cart = loadCart();
   var zipInput = document.getElementById('ship-zip');
   var shipStatus = document.getElementById('ship-status');
@@ -101,8 +108,19 @@
       add.split(',').forEach(function(part){
         var bits=part.split(':');
         var id=bits[0];
-        var qty=Math.max(1, parseInt(bits[1],10)||1);
-        if(product(id)) cart[id]=qty;
+        var size='small';
+        var qty=1;
+        if(bits[1] === 'small' || bits[1] === 'large'){
+          size=bits[1];
+          qty=Math.max(1, parseInt(bits[2],10)||1);
+        } else {
+          qty=Math.max(1, parseInt(bits[1],10)||1);
+          if(bits[2] === 'small' || bits[2] === 'large') size=bits[2];
+        }
+        if(product(id) && SIZES[size]) {
+          var key=cartKey(id, size);
+          cart[key]=(cart[key]||0)+qty;
+        }
       });
       saveCart();
     }
@@ -111,24 +129,55 @@
   })();
 
   function money(n) { return '$' + n.toFixed(2); }
-  function loadCart() {
-    try { return JSON.parse(localStorage.getItem('ph-cart') || '{}'); } catch (e) { return {}; }
+  function cartKey(id, size) { return id + ':' + size; }
+  function parseKey(key) {
+    var i = key.lastIndexOf(':');
+    return { id: key.slice(0, i), size: key.slice(i + 1) };
   }
-  function saveCart() { localStorage.setItem('ph-cart', JSON.stringify(cart)); }
+  function loadCart() {
+    try {
+      var raw = JSON.parse(localStorage.getItem(CART_KEY) || '{}');
+      return raw && typeof raw === 'object' ? raw : {};
+    } catch (e) { return {}; }
+  }
+  function saveCart() { localStorage.setItem(CART_KEY, JSON.stringify(cart)); }
   function product(id) { return PRODUCTS.filter(function (p) { return p.id === id; })[0]; }
+  function sizeOf(sizeId) { return SIZES[sizeId] || null; }
+  function cubeIn(size) { return size.L * size.W * size.H; }
+  function dimsLabel(size) { return size.L + '×' + size.W + '×' + size.H + ' in'; }
   function lines() {
-    return Object.keys(cart).map(function (id) {
-      var p = product(id); var q = cart[id];
-      return p && q > 0 ? { p: p, q: q } : null;
+    return Object.keys(cart).map(function (key) {
+      var parts = parseKey(key);
+      var p = product(parts.id);
+      var size = sizeOf(parts.size);
+      var q = cart[key];
+      return p && size && q > 0 ? { key: key, p: p, size: size, q: q } : null;
     }).filter(Boolean);
   }
   function subtotal() {
-    return lines().reduce(function (s, l) { return s + l.p.price * l.q; }, 0);
+    return lines().reduce(function (s, l) { return s + l.size.price * l.q; }, 0);
   }
-  function billableLb() {
-    var w = lines().reduce(function (s, l) { return s + l.p.weightLb * l.q; }, 0);
-    if (w <= 0) return 0;
-    return Math.max(1, Math.ceil(w + PACKING_LB));
+  // One box per item (qty 3 = three boxes). Joe should confirm packing.
+  function boxes() {
+    var out = [];
+    lines().forEach(function (l) {
+      for (var i = 0; i < l.q; i++) out.push({ product: l.p, size: l.size });
+    });
+    return out;
+  }
+  function upsDimLb(size) {
+    return Math.ceil((size.L * size.W * size.H) / UPS_DIM_DIVISOR);
+  }
+  function uspsBillableLb(size) {
+    var actual = size.packedLb;
+    var cu = cubeIn(size);
+    if (cu > USPS_DIM_MIN_CUIN) {
+      return Math.max(actual, Math.ceil(cu / USPS_DIM_DIVISOR));
+    }
+    return actual;
+  }
+  function upsBillableLb(size) {
+    return Math.max(size.packedLb, upsDimLb(size));
   }
   function prefixState(zip3) {
     for (var i = 0; i < PREFIX.length; i++) {
@@ -173,13 +222,16 @@
     if (rate == null) return null;
     return Math.round(rate * 100) / 100;
   }
-  function cheaperQuote(weight, zone) {
-    var ups = upsAmount(weight, zone);
-    var usps = uspsAmount(weight, zone);
+  function cheaperQuote(upsWeight, uspsWeight, zone) {
+    var ups = upsAmount(upsWeight, zone);
+    var usps = uspsAmount(uspsWeight, zone);
     if (usps == null || ups <= usps) {
-      return { service: 'UPS 2nd Day Air', amount: ups, ups: ups, usps: usps };
+      return { service: 'UPS 2nd Day Air', amount: ups, ups: ups, usps: usps, upsWeight: upsWeight, uspsWeight: uspsWeight };
     }
-    return { service: 'USPS Priority Mail Express', amount: usps, ups: ups, usps: usps };
+    return { service: 'USPS Priority Mail Express', amount: usps, ups: ups, usps: usps, upsWeight: upsWeight, uspsWeight: uspsWeight };
+  }
+  function quoteBox(size, zone) {
+    return cheaperQuote(upsBillableLb(size), uspsBillableLb(size), zone);
   }
   function salesTax(sub, state) {
     if (!state) return { amount: 0, note: 'Sales tax depends on the destination ZIP.' };
@@ -206,39 +258,74 @@
     if (!zone) return { error: 'We could not estimate a zone for that ZIP yet. Please call (248) 313-9914.' };
     var sub = subtotal();
     var tax = salesTax(sub, state);
-    if (sub <= 0) return { error: 'Add an item to your cart to see a shipping estimate.', state: state, zip: digits, zone: zone, tax: tax };
-    var weight = billableLb();
-    var quote = cheaperQuote(weight, zone);
+    var pack = boxes();
+    if (sub <= 0 || !pack.length) return { error: 'Add an item to your cart to see a shipping estimate.', state: state, zip: digits, zone: zone, tax: tax };
+    var boxQuotes = pack.map(function (b) { return quoteBox(b.size, zone); });
+    var amount = Math.round(boxQuotes.reduce(function (s, q) { return s + q.amount; }, 0) * 100) / 100;
+    var upsTotal = Math.round(boxQuotes.reduce(function (s, q) { return s + q.ups; }, 0) * 100) / 100;
+    var uspsTotal = Math.round(boxQuotes.reduce(function (s, q) { return s + q.usps; }, 0) * 100) / 100;
+    var services = {};
+    boxQuotes.forEach(function (q) { services[q.service] = (services[q.service] || 0) + 1; });
+    var serviceNames = Object.keys(services);
+    var service = serviceNames.length === 1 ? serviceNames[0] : serviceNames.map(function (n) { return services[n] + '× ' + n; }).join(', ');
     var free = sub >= FREE_SHIP && zone <= FREE_ZONE_MAX;
     return {
-      zip: digits, state: state, zone: zone, weight: weight, sub: sub,
-      free: free, tax: tax, service: quote.service, amount: free ? 0 : quote.amount,
-      ups: quote.ups, usps: quote.usps, quoted: quote.amount
+      zip: digits, state: state, zone: zone, sub: sub, boxes: pack, boxQuotes: boxQuotes,
+      free: free, tax: tax, service: service, amount: free ? 0 : amount,
+      ups: upsTotal, usps: uspsTotal, quoted: amount
     };
   }
 
+  function sizeButtons(p) {
+    return '<div class="size-picker" role="radiogroup" aria-label="Box size">' +
+      Object.keys(SIZES).map(function (sid) {
+        var s = SIZES[sid];
+        var checked = sid === 'small' ? ' checked' : '';
+        return '<label class="size-opt">' +
+          '<input type="radio" name="size-' + p.id + '" value="' + sid + '" data-size="' + p.id + '"' + checked + '>' +
+          '<span class="size-card"><strong>' + s.label + '</strong>' +
+          '<span class="size-dims">' + dimsLabel(s) + '</span>' +
+          '<span class="size-price">' + money(s.price) + '</span></span></label>';
+      }).join('') +
+      '</div>';
+  }
 
   function renderProducts() {
     var grid = document.getElementById('product-grid');
     grid.innerHTML = PRODUCTS.map(function (p) {
+      var giftNote = p.id === 'gift-box' ? '<p class="box-note">Gift box contents are a placeholder — Joe still needs to provide the exact assortment.</p>' : '';
       return '<article class="product">' +
         '<img src="' + p.image + '" alt="' + p.alt + '" width="900" height="600" style="object-position:' + (p.imagePos || 'center') + '">' +
         '<div class="product-body"><h3>' + p.name + '</h3>' +
         '<p class="md">' + p.desc + '</p>' +
-        '<div class="price-row"><span class="price">' + money(p.price) + '</span><span class="placeholder-tag">Placeholder price</span></div>' +
-        '<p class="weight-note">Estimated packed weight: ' + p.weightLb.toFixed(1) + ' lb (placeholder — Joe still needs to provide this)</p>' +
-        '<p class="box-note">Box size: ' + p.boxSize + '</p>' +
+        sizeButtons(p) +
+        '<p class="weight-note" data-weight-note="' + p.id + '">Packed weight: about 1–2 lb (shipping quotes use 2 lb).</p>' +
+        giftNote +
         '<div class="qty-row"><label>Qty <input type="number" min="1" max="20" value="1" data-qty="' + p.id + '"></label>' +
         '<button class="btn" type="button" data-add="' + p.id + '">Add to cart</button></div>' +
         '</div></article>';
     }).join('');
+    function updateWeightNote(id, sizeId) {
+      var note = grid.querySelector('[data-weight-note="' + id + '"]');
+      var s = sizeOf(sizeId);
+      if (!note || !s) return;
+      note.textContent = 'Packed weight: about ' + s.packedRange + ' (shipping quotes use ' + s.packedLb + ' lb).';
+    }
+    grid.addEventListener('change', function (e) {
+      var input = e.target.closest('[data-size]');
+      if (!input) return;
+      updateWeightNote(input.getAttribute('data-size'), input.value);
+    });
     grid.onclick = function (e) {
       var btn = e.target.closest('[data-add]');
       if (!btn) return;
       var id = btn.getAttribute('data-add');
-      var input = grid.querySelector('[data-qty="' + id + '"]');
-      var q = Math.max(1, parseInt(input && input.value, 10) || 1);
-      cart[id] = (cart[id] || 0) + q;
+      var qtyInput = grid.querySelector('[data-qty="' + id + '"]');
+      var sizeInput = grid.querySelector('[data-size="' + id + '"]:checked');
+      var q = Math.max(1, parseInt(qtyInput && qtyInput.value, 10) || 1);
+      var size = (sizeInput && sizeInput.value) || 'small';
+      var key = cartKey(id, size);
+      cart[key] = (cart[key] || 0) + q;
       saveCart();
       renderCart();
     };
@@ -254,8 +341,9 @@
     } else {
       box.innerHTML = items.map(function (l) {
         return '<div class="cart-line"><div><strong>' + l.p.name + '</strong>' +
-          '<div class="meta">' + l.q + ' × ' + money(l.p.price) + ' · ' + (l.p.weightLb * l.q).toFixed(1) + ' lb est.</div></div>' +
-          '<div>' + money(l.p.price * l.q) + '<br><button type="button" data-remove="' + l.p.id + '">Remove</button></div></div>';
+          '<div class="meta">' + l.size.label + ' (' + dimsLabel(l.size) + ')<br>' +
+          l.q + ' × ' + money(l.size.price) + ' · ' + l.size.packedLb + ' lb packed each (UPS bills ' + upsBillableLb(l.size) + ' lb)</div></div>' +
+          '<div>' + money(l.size.price * l.q) + '<br><button type="button" data-remove="' + l.key + '">Remove</button></div></div>';
       }).join('');
     }
     box.onclick = function (e) {
@@ -268,16 +356,21 @@
     renderShip();
   }
 
-  function otherServiceLabel(service) {
-    return service === 'UPS 2nd Day Air' ? 'USPS Priority Mail Express' : 'UPS 2nd Day Air';
-  }
-  function otherServiceAmount(result) {
-    return result.service === 'UPS 2nd Day Air' ? result.usps : result.ups;
+  function packSummary(result) {
+    var counts = {};
+    result.boxes.forEach(function (b) {
+      var k = b.size.id;
+      if (!counts[k]) counts[k] = { n: 0, size: b.size };
+      counts[k].n += 1;
+    });
+    return Object.keys(counts).map(function (k) {
+      var c = counts[k];
+      return c.n + ' ' + c.size.label + ' box' + (c.n > 1 ? 'es' : '') +
+        ' (UPS ' + upsBillableLb(c.size) + ' lb / USPS ' + uspsBillableLb(c.size) + ' lb each)';
+    }).join(' + ');
   }
   function quoteSentence(result) {
-    var other = otherServiceLabel(result.service);
-    var otherAmt = otherServiceAmount(result);
-    var cmp = otherAmt != null ? ' (cheaper than ' + other + ' at ' + money(otherAmt) + ')' : '';
+    var cmp = ' (UPS 2nd Day Air ' + money(result.ups) + ' vs USPS Priority Mail Express ' + money(result.usps) + ')';
     return money(result.quoted) + ' via ' + result.service + cmp;
   }
   function renderShip() {
@@ -314,9 +407,9 @@
     document.getElementById('tot-tax').textContent = money(taxAmt);
     taxNote.textContent = result.tax ? result.tax.note : '';
     shipStatus.classList.add('ok');
-    var pack = result.weight + ' lb billable (includes 0.5 lb packing; no cold packs). Ships Mon–Wed only.';
+    var pack = packSummary(result) + '. Each item ships in its own box, with no cold packs. Ships Mon–Wed only.';
     if (result.free) {
-      shipStatus.textContent = 'Free 2-day shipping via ' + result.service + ' (order is over $150 and the destination is UPS zone ' + result.zone + ', within the free-shipping area of zones 2–5). Zones 6–8, including the West Coast, still pay shipping. Estimated zone ' + result.zone + ' from 48322 to ' + result.zip + ' (' + result.state + '), ' + pack;
+      shipStatus.textContent = 'Free 2-day shipping via ' + result.service + ' (order is over $150 and the destination is UPS zone ' + result.zone + ', within the free-shipping area of zones 2–5). Zones 6–8, including the West Coast, still pay shipping. Estimated zone ' + result.zone + ' from 48322 to ' + result.zip + ' (' + result.state + '). ' + pack;
       document.getElementById('tot-ship').textContent = 'Free';
     } else {
       var far = result.sub >= FREE_SHIP && result.zone > FREE_ZONE_MAX

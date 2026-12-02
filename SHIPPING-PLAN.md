@@ -2,7 +2,7 @@
 
 Pistachio House can stay on the existing free GitHub Pages site and add a Shop page for baklava and boxed sweets / gift boxes only. This is a plan for that, not a live change.
 
-**Joe’s rules:** only baklava and boxed sweets or gift boxes ship; rates by weight and distance; free shipping over $150 for closer zones only (see below); ship Mon–Wed only, by 2-day; lower 48 states only (no AK/HI); no cold packs. Payment choice: Venmo through PayPal Business (account not created yet).
+**Joe’s rules:** only baklava and boxed sweets or gift boxes ship; two box sizes (Small 10×14×4 in at $39, Large 14×18×4 in at $60, same price for every kind); rates by packed weight, box size, and distance; free shipping over $150 for closer zones only (see below); ship Mon–Wed only, by 2-day; lower 48 states only (no AK/HI); no cold packs. Payment choice: Venmo through PayPal Business (account not created yet).
 
 ## Recommendation
 
@@ -61,7 +61,7 @@ The Shop preview, **per order**, compares two 2-day services and quotes the **ch
 
 **USPS Priority Mail (ordinary) is 1–3 days and is not used**, because it is not a 2-day guarantee.
 
-The preview uses the existing state-to-UPS-zone table for both carriers. Official UPS and USPS zone charts from 48322 can differ slightly on some ZIP codes; this is a preview, not a live carrier quote, and does not include account discounts or dimensional weight (box sizes are still placeholders).
+The preview uses the existing state-to-UPS-zone table for both carriers. Official UPS and USPS zone charts from 48322 can differ slightly on some ZIP codes; this is a preview, not a live carrier quote, and does not include account discounts.
 
 | Billable weight | Nearby (zone 2) UPS base / UPS with fees / USPS | Mid (zone 5) UPS base / UPS with fees / USPS | West Coast (zone 8) UPS base / UPS with fees / USPS |
 |---|---|---|---|
@@ -72,9 +72,36 @@ The preview uses the existing state-to-UPS-zone table for both carriers. Officia
 
 (Cheaper service in **bold** in the examples above. Nearby light packages often favor USPS once UPS fuel and residential fees are included; some mid-zone boxes still favor UPS; West Coast packages often favor USPS.)
 
-**Free shipping over $150 applies only to closer zones.** The preview cutoff is **UPS zones 2–5 free**, and **zones 6–8 paid**, including the West Coast (CA, OR, WA), Texas, Florida, and the mountain states in those zones. A 5 lb West Coast 2-day shipment can still run about $80–$120, so advertising free 2-day to California on a $150 order would wipe out the margin. Example: a $214 cart (11 lb billable) ships free to Detroit or Chicago (zones 2–3) but pays the cheaper service to Dallas (zone 6, USPS $153.50) or Los Angeles (zone 8, USPS $166.90).
+### Box sizes, prices, and dimensional weight
 
-**No cold packs.** Packages ship at room temperature. Baklava is treated as shelf-stable in this preview, so packing weight does not include ice or insulation.
+Joe provided two sizes, used for every shippable item (baklava and the dessert gift box):
+
+| Size | Dimensions | Price | Packed weight (Joe) | Weight used in quotes |
+|---|---|---|---|---|
+| Small | 10×14×4 in (560 cu in) | $39 | about 1–2 lb | **2 lb** |
+| Large | 14×18×4 in (1008 cu in) | $60 | about 3–4 lb | **4 lb** |
+
+Billable weight is **max(actual packed weight, dimensional weight)** where the carrier applies dim weight:
+
+- **UPS 2nd Day Air (daily rates):** dim weight = L×W×H / 139, rounded up. Small = 560/139 = 4.03 → **5 lb**. Large = 1008/139 = 7.25 → **8 lb**. So UPS bills **5 lb for Small** and **8 lb for Large** (dim is higher than packed weight).
+- **USPS Priority Mail Express retail:** dim weight (L×W×H / 166) applies only to packages **over 1 cubic foot** (1,728 cu in). Both boxes are under that (560 and 1,008), so USPS bills **actual packed weight only** (2 lb Small, 4 lb Large).
+
+### Packing assumption (Joe should confirm)
+
+The preview ships **one box per item**. A quantity of 3 means three separate boxes, each quoted on its own, and the cheaper of UPS and USPS is chosen **per box**. Shipping on the order is the sum of those box quotes. Boxes are not combined into a larger carton. This is a reasonable default until Joe confirms how a multi-item cart should be packed (for example, two Smalls in one Large, or one carrier for the whole order instead of the cheaper service per box).
+
+**Free shipping over $150 applies only to closer zones.** The preview cutoff is **UPS zones 2–5 free**, and **zones 6–8 paid**, including the West Coast (CA, OR, WA), Texas, Florida, and the mountain states in those zones. A single Small ($39) or Large ($60) never reaches the threshold. Three Larges ($180) or four Smalls ($156) ship free to Detroit or Chicago, but still pay to Dallas or Los Angeles — and far-zone 2-day on several dim-weight boxes is expensive (three Larges to Los Angeles is about $294 via USPS in this preview).
+
+**No cold packs.** Packages ship at room temperature. Baklava is treated as shelf-stable in this preview. The 2 lb / 4 lb quote weights are packed weights and do not add a separate packing or ice allowance.
+
+### Example quotes (one box, preview rates)
+
+| Destination | Small (USPS 2 lb vs UPS 5 lb) | Large (USPS 4 lb vs UPS 8 lb) | Free shipping? |
+|---|---|---|---|
+| Detroit / Ann Arbor (zone 2) | **USPS $38.95** (UPS $47.49) | **USPS $42.30** (UPS $51.82) | Not on a single item. A $150+ cart (e.g. 3 Large or 4 Small) ships free. |
+| Chicago (zone 3) | **USPS $42.80** (UPS $50.77) | **USPS $50.00** (UPS $60.13) | Same: free only if the cart is over $150. |
+| Dallas (zone 6) | **USPS $67.45** (UPS $102.92) | **USPS $90.30** (UPS $136.11) | Never free (zone 6). 3 Large ≈ $270.90. |
+| Los Angeles (zone 8) | **USPS $74.80** (UPS $118.87) | **USPS $98.10** (UPS $155.55) | Never free (zone 8). 3 Large ≈ $294.30. |
 
 ## Michigan sales tax (6%)
 
@@ -86,12 +113,9 @@ Michigan’s rate is **6%**, with no local sales tax. The preview adds a sales-t
 
 ## Placeholders Joe still needs to provide
 
-These figures in the Shop preview are clearly marked as placeholders and are **not** final:
-
-1. **Selling prices** for each shippable item (preview prices started from the earlier menu CSV, then +$5 on baklava).
-2. **Packed weight** of each box (preview uses 1.5–2 lb plus a 0.5 lb packing allowance, and does not include cold packs).
-3. **Box sizes** (length, width, height). Carriers bill dimensional weight if a box is large and light; the preview cannot apply dim weight until dimensions are provided.
-4. **Dessert Gift Box contents and price** (no official list or price is on file).
+1. **Dessert Gift Box contents** — the exact assortment is still a placeholder. The gift box uses the same Small ($39) and Large ($60) sizes as the baklava items.
+2. **Confirm the packing assumption** above (one box per item, cheaper service chosen per box).
+3. Packed weights are quoted at the top of the ranges Joe gave (2 lb Small, 4 lb Large). If typical packed weight is often at the low end, quotes could be revisited — dim weight would still set the UPS billable weight at 5 lb / 8 lb.
 
 ## What Joe needs to sign up for
 

@@ -54,3 +54,13 @@
 
 .tax-note{margin:0 0 4px;font-size:.78rem;opacity:.75;line-height:1.4}
 .box-note{font-size:.8rem;opacity:.7;margin:0}
+
+.size-picker{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 2px}
+.size-opt{display:block;cursor:pointer;margin:0}
+.size-opt input{position:absolute;opacity:0;pointer-events:none}
+.size-card{display:flex;flex-direction:column;gap:2px;border:1.5px solid #d9cfb6;border-radius:12px;padding:10px 12px;background:var(--c);transition:border-color .15s, background .15s, box-shadow .15s}
+.size-card strong{font-size:.95rem;color:var(--gd)}
+.size-dims{font-size:.78rem;opacity:.75}
+.size-price{font-weight:700;color:var(--gd);font-size:1.05rem}
+.size-opt input:checked + .size-card{border-color:var(--g);background:#fff;box-shadow:0 0 0 3px rgba(112,130,43,.2)}
+.size-opt input:focus-visible + .size-card{outline:2px solid var(--gd);outline-offset:2px}
