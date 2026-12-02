@@ -15,7 +15,7 @@ Why this fits:
 - Weight + distance can be estimated with a zone table (same idea as UPS/USPS zones) without a paid app.
 - Live carrier APIs need a server or a paid store plan. A published rate table is the honest approach on a static site. Recheck the table when carriers change prices.
 
-The Shop preview on this branch is a working model of that approach. Payments are placeholders until a PayPal client ID exists.
+The Shop preview on this branch is a working model of that approach. The live PayPal client ID is wired in, but payments stay off until Joe approves real charges (`PAYMENTS_ENABLED` is false).
 
 ## Comparison
 
@@ -110,7 +110,7 @@ USPS PME uses the 1–40 lb Commercial table in `shop.js` (for example 2 lb: zon
 
 ### Box sizes, prices, and dimensional weight
 
-Joe provided two sizes, used for every shippable item (baklava and the dessert gift box):
+Joe provided two sizes, used for every shippable item (baklava and the Dessert Gift Box, which contains zlabia and datli):
 
 | Size | Dimensions | Price | Packed weight (Joe) | Weight used in quotes |
 |---|---|---|---|---|
@@ -122,7 +122,7 @@ Billable weight is **max(actual weight rounded up, dimensional weight)**:
 - **UPS 2nd Day Air (Pirate Ship rates):** dim weight = L×W×H / **166**, rounded up. Small = 560/166 = 3.4 → **4 lb**. Large = 1,008/166 = 6.1 → **7 lb**. (At UPS's own daily-rate divisor of 139 these would be 5 lb and 8 lb.)
 - **USPS Priority Mail Express:** dim weight = L×W×H / **139**, only for packages **over 1 cubic foot** (1,728 cu in). A single Small or Large box is under that and bills at actual weight. This replaces an earlier draft that used 166 for USPS. The calculator confirmed it (a 17 lb dim-weight carton priced at the 17 lb Commercial rate). Divisor 166 applies only to UPS here.
 
-### Combined packing (carton sizes and weights are assumptions for Joe to confirm)
+### Combined packing (confirmed by Joe, Dec 1, 2026)
 
 Rule: **a lone item ships in its own box. Two or more items ship together in one carton.** The cart picks the smallest stock carton (by volume) that holds everything. If nothing holds it all, it fills the carton that carries the most items per UPS billable pound and repeats with what is left, so large orders split into several cartons. No cold packs.
 
@@ -144,7 +144,7 @@ Each Small or Large box is one 4 in layer. A carton is a stack of layers:
 
 (Sizes are Uline stock corrugated cartons; model numbers are from [uline.com](https://www.uline.com/Product/AdvSearchResult?keywords=18x14x12) searches on Dec 1, 2026. Any other supplier's equivalent works. Interior size is assumed to equal the listed size, so boxes fit snugly. If Joe uses a slightly bigger carton, dim weight rises.)
 
-**Carton weight (assumption)** = 2 lb per Small + 4 lb per Large + the corrugated carton (about 0.00108 lb per sq in of surface, from Uline's 24×18×12 at about 2.0 lb and 20×16×14 at about 1.8 lb) + 0.5 lb for tape, paper fill, and the label. A 3-Large carton in 18×14×12 is therefore about 13.9 lb actual and bills **19 lb** on UPS (dim) and 22 lb on USPS.
+**Carton weight (confirmed by Joe, Dec 1, 2026)** = 2 lb per Small + 4 lb per Large + the corrugated carton (about 0.00108 lb per sq in of surface, from Uline's 24×18×12 at about 2.0 lb and 20×16×14 at about 1.8 lb) + 0.5 lb for tape, paper fill, and the label. A 3-Large carton in 18×14×12 is therefore about 13.9 lb actual and bills **19 lb** on UPS (dim) and 22 lb on USPS.
 
 Examples of what the packer does:
 
@@ -162,7 +162,7 @@ Examples of what the packer does:
 
 In every case tested, one carton cost less than separate boxes. Three Large boxes shipped separately would be about $64.89 to Chicago vs $35.41 combined.
 
-**Assumptions to confirm:** the carton sizes and layouts, that boxes stack flat with no extra padding, the carton and fill weights, and packed weights of 2 lb and 4 lb. The Shop page shows a small note saying the same. If real cartons or weights differ, billable weight and price change.
+**Confirmed by Joe on Dec 1, 2026:** the Small and Large box sizes and packed weights (2 lb and 4 lb), the carton sizes and layouts, that boxes stack flat with no extra padding, and the carton and fill weights. The Shop page no longer marks these as assumptions.
 
 **Free shipping over $150 applies only to closer zones.** The preview cutoff is **UPS zones 2–5 free** and **zones 6–8 paid**, including the West Coast (CA, OR, WA), Texas, Florida, and the mountain states. A single Small ($39) or Large ($60) never reaches the threshold. Three Large ($180) ship free to Detroit or Chicago, but still pay about $72.91 to Dallas and $79.91 to Los Angeles.
 
@@ -205,12 +205,17 @@ Michigan’s rate is **6%**, with no local sales tax. The preview adds a sales-t
 
 **Food taxability:** “Food and food ingredients” are generally exempt. “Prepared food” is taxable, but **bakery items sold without eating utensils** are excluded from prepared food. The statute’s bakery examples include pastries, cakes, bars, and cookies. ([MCL 205.54g](http://www.legislature.mi.gov/mileg.aspx?page=getObject&objectName=mcl-205-54g); [Revenue Administrative Bulletin 2026-2](https://www.michigan.gov/taxes/rep-legal/rab/2026-revenue-administrative-bulletins/revenue-administrative-bulletin-2026-2), approved Jan 29, 2026, replacing RAB 2024-13.) Candy is also generally treated as food in Michigan, and preparations that contain flour are not “candy.” Baklava and similar boxed sweets shipped without utensils are treated as exempt bakery items in this preview, including for Michigan ZIP codes. The 6% rate would apply only to taxable goods received in Michigan (for example, if a future item is prepared food, or if utensils are provided with the sale).
 
-## Placeholders Joe still needs to provide
+## Confirmed by Joe (Dec 1, 2026)
 
-1. **Dessert Gift Box contents** — the exact assortment is still a placeholder. The gift box uses the same Small ($39) and Large ($60) sizes as the baklava items.
-2. **Confirm the carton assumptions** above: carton sizes and layouts, carton and fill weight (about 0.5 lb plus the carton), and that boxes stack flat. These are marked as assumptions on the Shop page too.
-3. **Confirm the label tool and rates.** The preview uses Pirate Ship's public calculator numbers (UPS 2nd Day Air) and USPS Commercial rates (PME). Joe should price a few real boxes in a free Pirate Ship account and in PayPal Shipping before launch (neither was opened for this research).
-4. Packed weights are quoted at the top of the ranges Joe gave (2 lb Small, 4 lb Large). Dim weight still sets the UPS billable weight for single boxes (4 lb and 7 lb) and for most cartons.
+- **Box sizes and packed weights:** Small 10×14×4 in at 2 lb ($39) and Large 14×18×4 in at 4 lb ($60), for every shippable item.
+- **Carton packing:** the stock carton sizes, how Small and Large boxes stack inside them, and carton weights (2 lb per Small + 4 lb per Large + the carton and about 0.5 lb of fill).
+- **Dessert Gift Box contents:** zlabia and datli. The gift box uses the same Small ($39) and Large ($60) sizes as the baklava items.
+
+## Still open
+
+1. **Confirm the label tool and rates.** The preview uses Pirate Ship's public calculator numbers (UPS 2nd Day Air) and USPS Commercial rates (PME). Joe should price a few real boxes in a free Pirate Ship account and in PayPal Shipping before launch (neither was opened for this research).
+2. **Payments** stay off (`PAYMENTS_ENABLED = false`) until Joe approves real charges. The PayPal Business account's KYB is also unfinished.
+3. Sales-tax treatment should be confirmed with Joe's accountant before going live.
 
 ## Checkout wiring in the preview (payments are off)
 

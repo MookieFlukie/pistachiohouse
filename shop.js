@@ -8,13 +8,13 @@
     { id: 'assorted-baklava', name: 'Assorted Baklava with Pistachio', image: 'images/shop-assorted-baklava.webp', imagePos: '50% 8%', alt: 'Assorted baklava and pastries in a foil tray, including pistachio nests, baklava squares, and finger rolls', desc: 'Layers of flaky pastry, filled with chopped nuts, with at least one line of pistachio.' },
     { id: 'pistachio-baklava', name: 'Pistachio Baklava', image: 'images/shop-pistachio-baklava.webp', imagePos: '50% 30%', alt: 'Pistachio baklava squares in a foil pan, topped with crushed pistachios', desc: 'Layers of flaky pastry filled with crushed pistachios and sweet syrup, cut into squares.' },
     { id: 'dubai-baklava', name: 'Dubai Chocolate Baklava', image: 'images/shop-birds-nest-baklava.webp', imagePos: 'center', alt: "Close-up of pistachio bird's nest baklava with flaky phyllo folded around pistachios", desc: 'Layers of flaky pastry, nuts, and rich chocolate filling, with chopped pistachios.' },
-    { id: 'gift-box', name: 'Dessert Gift Box', image: 'images/shop-gift-box.webp', imagePos: '50% 12%', alt: 'Pistachio House boxed baklava assortment in a labeled foil tray', desc: 'A boxed assortment of sweets, packed for gifting. Contents may vary — the exact assortment is a placeholder Joe still needs to provide.' }
+    { id: 'gift-box', name: 'Dessert Gift Box', image: 'images/shop-gift-box.webp', imagePos: '50% 12%', alt: 'Pistachio House boxed assortment of zlabia and datli in a labeled foil tray', desc: 'A boxed assortment of zlabia and datli, packed for gifting. Crisp, syrup-soaked zlabia and tender datli, ready to share.' }
   ];
   var SIZES = {
     small: { id: 'small', label: 'Small', price: 39, packedLb: 2, packedRange: '1–2 lb', L: 10, W: 14, H: 4 },
     large: { id: 'large', label: 'Large', price: 60, packedLb: 4, packedRange: '3–4 lb', L: 14, W: 18, H: 4 }
   };
-  // Packing, dim-weight and rate assumptions (all for Joe to confirm; see SHIPPING-PLAN.md).
+  // Packing, dim-weight and rates (see SHIPPING-PLAN.md). Box sizes, packed weights and carton packing were confirmed by Joe on Dec 1, 2026.
   // UPS 2nd Day Air: Pirate Ship's public rate calculator bills dimensional weight at L×W×H / 166
   // (checked Dec 1, 2026: a 10×14×4 in, 2 lb box priced the same as a 4 lb box). UPS's own daily-rate guide uses 139.
   var UPS_DIM_DIVISOR = 166;
@@ -26,7 +26,7 @@
   var MI_TAX_RATE = 0.06;
   // Bakery items sold without eating utensils are generally exempt from Michigan sales tax (RAB 2026-2).
   var BAKERY_ITEMS_TAXABLE_IN_MI = false;
-  // Carton packing assumptions. Stock corrugated cartons (Uline model numbers), each layer is one 4 in tall box.
+  // Stock corrugated cartons (Uline model numbers), confirmed by Joe on Dec 1, 2026. Each layer is one 4 in tall box.
   // layout: how one layer is used: 'small' = one Small only; 'single' = one box of either size;
   // 'double' = one Large or two Smalls side by side; 'mixed' = one Large plus one Small, or two Smalls.
   var CARTONS = [
@@ -38,7 +38,7 @@
     { id: '24x18x12', model: 'S-4219', L: 24, W: 18, H: 12, layers: 3, layout: 'mixed' }
   ];
   var BOARD_LB_PER_SQIN = 0.00108; // 200-lb-test regular slotted carton: 24×18×12 ≈ 2.0 lb, 20×16×14 ≈ 1.8 lb (Uline)
-  var PACK_FILL_LB = 0.5;          // tape, paper fill and label, per carton (assumption)
+  var PACK_FILL_LB = 0.5;          // tape, paper fill and label, per carton (confirmed by Joe, Dec 1, 2026)
   var PME_LONG_FEE_22 = 4.5, PME_LONG_FEE_30 = 21, PME_CUBE_FEE = 35, PME_CUBE_MIN_CUIN = 3456; // USPS nonstandard fees (Pirate Ship support, Jun 2026)
   // UPS 2nd Day Air from ZIP 48322, price per billable lb and zone 2–8, from Pirate Ship's public rate calculator
   // (no login), Dec 1, 2026. Includes fuel, residential and delivery-area surcharges. One sample ZIP per zone
@@ -386,14 +386,12 @@
   function renderProducts() {
     var grid = document.getElementById('product-grid');
     grid.innerHTML = PRODUCTS.map(function (p) {
-      var giftNote = p.id === 'gift-box' ? '<p class="box-note">Gift box contents are a placeholder — Joe still needs to provide the exact assortment.</p>' : '';
       return '<article class="product">' +
         '<img src="' + p.image + '" alt="' + p.alt + '" width="900" height="600" style="object-position:' + (p.imagePos || 'center') + '">' +
         '<div class="product-body"><h3>' + p.name + '</h3>' +
         '<p class="md">' + p.desc + '</p>' +
         sizeButtons(p) +
         '<p class="weight-note" data-weight-note="' + p.id + '">Packed weight: about 1–2 lb (shipping quotes use 2 lb).</p>' +
-        giftNote +
         '<div class="qty-row"><label>Qty <input type="number" min="1" max="20" value="1" data-qty="' + p.id + '"></label>' +
         '<button class="btn" type="button" data-add="' + p.id + '">Add to cart</button></div>' +
         '</div></article>';
@@ -505,7 +503,7 @@
     document.getElementById('tot-tax').textContent = money(taxAmt);
     taxNote.textContent = result.tax ? result.tax.note : '';
     shipStatus.classList.add('ok');
-    var pack = packSummary(result) + '. A lone item ships in its own box and two or more ship together in one carton (carton sizes and weights are assumptions Joe still needs to confirm). No cold packs. Ships Mon–Wed only.';
+    var pack = packSummary(result) + '. A lone item ships in its own box and two or more ship together in one carton. No cold packs. Ships Mon–Wed only.';
     packDetailEl.innerHTML = packDetail(result);
     if (result.free) {
       shipStatus.textContent = 'Free 2-day shipping via ' + result.service + ' (order is over $150 and the destination is UPS zone ' + result.zone + ', within the free-shipping area of zones 2–5). Zones 6–8, including the West Coast, still pay shipping. Estimated zone ' + result.zone + ' from 48322 to ' + result.zip + ' (' + result.state + '). ' + pack;
