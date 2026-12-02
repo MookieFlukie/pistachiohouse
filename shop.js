@@ -5,10 +5,10 @@
   });
 
   var PRODUCTS = [
-    { id: 'assorted-baklava', name: 'Assorted Baklava with Pistachio', price: 40, weightLb: 2, boxSize: 'Placeholder — Joe still needs to provide dimensions', image: 'images/gallery-baklava-tray.webp', alt: 'Pistachio baklava squares', desc: 'Layers of flaky pastry, filled with chopped nuts, with at least one line of pistachio.' },
-    { id: 'pistachio-baklava', name: 'Pistachio Baklava', price: 42, weightLb: 2, boxSize: 'Placeholder — Joe still needs to provide dimensions', image: 'images/gallery-baklava-tray.webp', alt: 'Pistachio baklava', desc: 'Layers of flaky pastry filled with crushed pistachios and sweet syrup, cut into squares.' },
-    { id: 'dubai-baklava', name: 'Dubai Chocolate Baklava', price: 50, weightLb: 2, boxSize: 'Placeholder — Joe still needs to provide dimensions', image: 'images/shop-birdnest-baklava.webp', alt: "Bird's nest baklava with nuts in a kataifi nest", desc: 'Layers of flaky pastry, nuts, and rich chocolate filling, with chopped pistachios.' },
-    { id: 'gift-box', name: 'Dessert Gift Box', price: 40, weightLb: 1.5, boxSize: 'Placeholder — Joe still needs to provide dimensions', image: 'images/gallery-gift-box.webp', alt: 'Box of assorted sweets', desc: 'A boxed assortment of sweets, packed for gifting. Contents and price are placeholders — Joe still needs to provide both.' }
+    { id: 'assorted-baklava', name: 'Assorted Baklava with Pistachio', price: 40, weightLb: 2, boxSize: 'Placeholder — Joe still needs to provide dimensions', image: 'images/shop-assorted-baklava.webp', imagePos: '50% 8%', alt: 'Assorted baklava and pastries in a foil tray, including pistachio nests, baklava squares, and finger rolls', desc: 'Layers of flaky pastry, filled with chopped nuts, with at least one line of pistachio.' },
+    { id: 'pistachio-baklava', name: 'Pistachio Baklava', price: 42, weightLb: 2, boxSize: 'Placeholder — Joe still needs to provide dimensions', image: 'images/shop-pistachio-baklava.webp', imagePos: '50% 30%', alt: 'Pistachio baklava squares in a foil pan, topped with crushed pistachios', desc: 'Layers of flaky pastry filled with crushed pistachios and sweet syrup, cut into squares.' },
+    { id: 'dubai-baklava', name: 'Dubai Chocolate Baklava', price: 50, weightLb: 2, boxSize: 'Placeholder — Joe still needs to provide dimensions', image: 'images/shop-birds-nest-baklava.webp', alt: "Close-up of pistachio bird's nest baklava with flaky phyllo folded around pistachios", desc: 'Layers of flaky pastry, nuts, and rich chocolate filling, with chopped pistachios.' },
+    { id: 'gift-box', name: 'Dessert Gift Box', price: 40, weightLb: 1.5, boxSize: 'Placeholder — Joe still needs to provide dimensions', image: 'images/shop-gift-box.webp', imagePos: '50% 12%', alt: 'Pistachio House boxed baklava assortment in a labeled foil tray', desc: 'A boxed assortment of sweets, packed for gifting. Contents and price are placeholders — Joe still needs to provide both.' }
   ];
   var PACKING_LB = 0.5; // placeholder packing allowance; no cold packs
   var FREE_SHIP = 150;
@@ -222,7 +222,7 @@
     var grid = document.getElementById('product-grid');
     grid.innerHTML = PRODUCTS.map(function (p) {
       return '<article class="product">' +
-        '<img src="' + p.image + '" alt="' + p.alt + '" width="900" height="600">' +
+        '<img src="' + p.image + '" alt="' + p.alt + '" width="900" height="600" style="object-position:' + (p.imagePos || 'center') + '">' +
         '<div class="product-body"><h3>' + p.name + '</h3>' +
         '<p class="md">' + p.desc + '</p>' +
         '<div class="price-row"><span class="price">' + money(p.price) + '</span><span class="placeholder-tag">Placeholder price</span></div>' +
