@@ -24,6 +24,8 @@ Shop product photos are Joe's own Pistachio House photos (see "Owner photos" bel
 
 Custom cake photos and the cake reel under `images/made-cake*` and `images/made-cakes-reel*` are provided by Pistachio House and are not from Pexels.
 
+The Gallery also includes a Pistachio House photo of the Dubai Chocolate Strawberry Cup (`images/gallery-dubai-strawberry-cup.webp`), from the shop's DoorDash photo set, cropped to 4:5.
+
 Shop product photos are also Joe's own Pistachio House photos (sent Dec 1, 2026). They were cropped where needed, resized to a 1200px long edge, and compressed to WebP.
 
 | File | Shop product | Source photo (of 16) |
