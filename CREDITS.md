@@ -6,6 +6,8 @@ They were resized and compressed to WebP (quality 80) for the web. The About pho
 
 The Gallery also includes one Wikimedia Commons photo under CC BY-SA 4.0 (see below).
 
+Shop product photos are Joe's own Pistachio House photos (see "Owner photos" below).
+
 | File | Subject | Photographer | Source page |
 |---|---|---|---|
 | images/about-pistachio-baklava.webp | Pistachio baklava display | Natalia Sevruk | https://www.pexels.com/photo/delicious-pistachio-baklava-in-istanbul-bakery-39890782/ |
@@ -21,3 +23,13 @@ The Gallery also includes one Wikimedia Commons photo under CC BY-SA 4.0 (see be
 ## Owner photos
 
 Custom cake photos and the cake reel under `images/made-cake*` and `images/made-cakes-reel*` are provided by Pistachio House and are not from Pexels.
+
+Shop product photos are also Joe's own Pistachio House photos (sent Dec 1, 2026). They were cropped where needed, resized to a 1200px long edge, and compressed to WebP.
+
+| File | Shop product | Source photo (of 16) |
+|---|---|---|
+| images/shop-assorted-baklava.webp | Assorted Baklava with Pistachio | 05 — real phone photo of a mixed pastry tray |
+| images/shop-pistachio-baklava.webp | Pistachio Baklava | 07 — pistachio baklava squares in a foil pan |
+| images/shop-birds-nest-baklava.webp | Dubai Chocolate Baklava | 02 — bird's nest close-up |
+
+Unused photos from that set were not added to the shop (no matching ship-eligible product, or a better real photo was already used): 01 bird's nest tray; 03, 11, 12 kunafa; 04 finger rolls; 06, 08, 13 styled mixed trays; 09, 10 and 15 boxed assortments (09 and 10 are real labeled boxes; the Dessert Gift Box was removed from the shop); 14 walnut baklava bites; 16 assortment with rounds. None of the 16 photos clearly shows Dubai chocolate filling.
