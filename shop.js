@@ -185,6 +185,19 @@
     if (p && p.prices && p.prices[size.id] != null) return p.prices[size.id];
     return size.id === 'large' ? 60 : 39;
   }
+  function track(name, params) {
+    try { if (typeof window.phTrack === 'function') window.phTrack(name, params); } catch (e) {}
+  }
+  function gaItem(l) {
+    return {
+      item_id: l.p.id,
+      item_name: l.p.name,
+      item_variant: l.size.label,
+      price: l.price,
+      quantity: l.q
+    };
+  }
+  function gaItems(list) { return (list || lines()).map(gaItem); }
   function cubeIn(size) { return size.L * size.W * size.H; }
   function lines() {
     return Object.keys(cart).map(function (key) {
@@ -395,7 +408,14 @@
     grid.addEventListener('change', function (e) {
       var input = e.target.closest('[data-size]');
       if (!input) return;
-      updateWeightNote(input.getAttribute('data-size'), input.value);
+      var id = input.getAttribute('data-size');
+      updateWeightNote(id, input.value);
+      var p = product(id);
+      var size = sizeOf(input.value);
+      if (!p || !size) return;
+      var item = { item_id: p.id, item_name: p.name, item_variant: size.label, price: priceOf(p, size), quantity: 1 };
+      track('select_item', { item_list_id: 'shop', item_list_name: 'Shop', items: [item] });
+      track('view_item', { currency: 'USD', value: priceOf(p, size), items: [item] });
     });
     grid.onclick = function (e) {
       var btn = e.target.closest('[data-add]');
@@ -409,6 +429,12 @@
       cart[key] = (cart[key] || 0) + q;
       saveCart();
       renderCart();
+      var p = product(id);
+      var sz = sizeOf(size);
+      if (p && sz) {
+        var added = { p: p, size: sz, q: q, price: priceOf(p, sz) };
+        track('add_to_cart', { currency: 'USD', value: Math.round(added.price * added.q * 100) / 100, items: [gaItem(added)] });
+      }
     };
   }
 
@@ -430,9 +456,12 @@
     box.onclick = function (e) {
       var btn = e.target.closest('[data-remove]');
       if (!btn) return;
-      delete cart[btn.getAttribute('data-remove')];
+      var key = btn.getAttribute('data-remove');
+      var removed = lines().filter(function (l) { return l.key === key; })[0];
+      delete cart[key];
       saveCart();
       renderCart();
+      if (removed) track('remove_from_cart', { currency: 'USD', value: Math.round(removed.price * removed.q * 100) / 100, items: [gaItem(removed)] });
     };
     renderShip();
   }
@@ -499,6 +528,16 @@
       document.getElementById('tot-ship').textContent = money(result.amount);
     }
     document.getElementById('tot-all').textContent = money(sub + result.amount);
+    var shipSig = result.zip + '|' + result.amount + '|' + result.service + '|' + lines().map(function (l) { return l.key + ':' + l.q; }).join(',');
+    if (shipSig !== lastShipSig) {
+      lastShipSig = shipSig;
+      track('add_shipping_info', {
+        currency: 'USD',
+        value: Math.round((result.sub + result.amount) * 100) / 100,
+        shipping_tier: result.service,
+        items: gaItems()
+      });
+    }
   }
 
   // ---- PayPal / Venmo checkout ---------------------------------------------------------------------
@@ -507,6 +546,7 @@
   var PAYMENTS_ENABLED = true;
   var PAUSED_NOTE = 'Online checkout is paused right now. Please call (248) 313-9914 to order.';
   var lastOrderZip = null;
+  var lastShipSig = null;
   function orderTotals() {
     var r = estimate(zipInput.value);
     if (r.error || r.pending || !r.boxes) return null;
@@ -613,6 +653,7 @@
             var t = orderTotals();
             if (!PAYMENTS_ENABLED || !t) return Promise.reject(new Error('Cart or ZIP is not ready'));
             lastOrderZip = t.est.zip;
+            track('begin_checkout', { currency: 'USD', value: t.total, items: gaItems() });
             return actions.order.create({
               intent: 'CAPTURE',
               purchase_units: [{
@@ -677,6 +718,14 @@
                   email: cap.payer && cap.payer.email_address,
                   service: estNow.service || 'UPS 2nd Day Air'
                 });
+                track('purchase', {
+                  transaction_id: String(pay.id || cap.id),
+                  currency: 'USD',
+                  value: pay.amount ? Number(pay.amount.value) : Math.round((subAmt + shipAmt) * 100) / 100,
+                  shipping: shipAmt,
+                  tax: 0,
+                  items: gaItems()
+                });
                 cart = {};
                 saveCart();
                 renderCart();
@@ -703,6 +752,20 @@
 
   zipInput.addEventListener('input', renderShip);
   renderProducts();
+  track('view_item_list', {
+    item_list_id: 'shop',
+    item_list_name: 'Shop',
+    items: PRODUCTS.map(function (p, i) {
+      return {
+        item_id: p.id,
+        item_name: p.name,
+        index: i,
+        item_list_id: 'shop',
+        item_list_name: 'Shop',
+        price: priceOf(p, SIZES.small)
+      };
+    })
+  });
   renderCart();
   initPayPal();
 })();
