@@ -5,13 +5,17 @@
   });
 
   var PRODUCTS = [
-    { id: 'assorted-baklava', name: 'Assorted Baklava with Pistachio', image: 'images/shop-assorted-baklava.webp', imagePos: '50% 8%', alt: 'Assorted baklava and pastries in a foil tray, including pistachio nests, baklava squares, and finger rolls', desc: 'Layers of flaky pastry, filled with chopped nuts, with at least one line of pistachio.' },
-    { id: 'pistachio-baklava', name: 'Pistachio Baklava', image: 'images/shop-pistachio-baklava.webp', imagePos: '50% 30%', alt: 'Pistachio baklava squares in a foil pan, topped with crushed pistachios', desc: 'Layers of flaky pastry filled with crushed pistachios and sweet syrup, cut into squares.' },
-    { id: 'dubai-baklava', name: 'Dubai Chocolate Baklava', image: 'images/shop-birds-nest-baklava.webp', imagePos: 'center', alt: "Close-up of pistachio bird's nest baklava with flaky phyllo folded around pistachios", desc: 'Layers of flaky pastry, nuts, and rich chocolate filling, with chopped pistachios.' }
+    { id: 'assorted-baklava', name: 'Assorted Baklava with Pistachio', image: 'images/shop-assorted-baklava.webp', imagePos: 'center', alt: 'Assorted baklava in a foil tray, including pistachio nests, baklava squares, finger rolls and other pastries', desc: 'Layers of flaky pastry, filled with chopped nuts, with at least one line of pistachio.', prices: { small: 39, large: 60 } },
+    { id: 'pistachio-baklava', name: 'Pistachio Baklava', image: 'images/shop-pistachio-baklava.webp', imagePos: 'center', alt: 'Pistachio baklava squares in a foil tray, topped with crushed pistachios', desc: 'Layers of flaky pastry filled with crushed pistachios and sweet syrup, cut into squares.', prices: { small: 42, large: 59 } },
+    { id: 'busma-pistachio', name: 'Busma Pistachio', image: 'images/shop-busma-pistachio.webp', imagePos: 'center', alt: 'Tray of busma pistachio squares with shredded kataifi pastry and crushed pistachios', desc: 'Shredded kataifi pastry layered with crushed pistachios and sweet syrup, cut into squares.', prices: { small: 42, large: 59 } },
+    { id: 'birds-nest-pistachio', name: "Bird's Nest Pistachio", image: 'images/shop-birds-nest-pistachio.webp', imagePos: 'center', alt: "Tray of bird's nest baklava, with flaky phyllo folded around pistachios", desc: 'Flaky phyllo folded into nests and filled with pistachios.', prices: { small: 42, large: 59 } },
+    { id: 'lady-fingers-cashew', name: 'Lady Fingers Cashew', image: 'images/shop-lady-fingers-cashew.webp', imagePos: 'center', alt: 'Tray of cashew lady finger baklava rolls in a metal pan', desc: 'Rolled baklava fingers filled with cashews and sweet syrup.', prices: { small: 35, large: 55 } },
+    { id: 'mini-rose-cashew', name: 'Mini Rose Cashew', image: 'images/shop-mini-rose-cashew.webp', imagePos: 'center', alt: 'Tray of mini rose-shaped cashew baklava in a metal pan', desc: 'Bite-size rose-shaped baklava filled with cashews and sweet syrup.', prices: { small: 35, large: 55 } },
+    { id: 'dubai-baklava', name: 'Dubai Chocolate Baklava', image: 'images/shop-birds-nest-baklava.webp', imagePos: 'center', alt: "Close-up of pistachio bird's nest baklava with flaky phyllo folded around pistachios", desc: 'Layers of flaky pastry, nuts, and rich chocolate filling, with chopped pistachios.', prices: { small: 39, large: 60 } }
   ];
   var SIZES = {
-    small: { id: 'small', label: 'Medium', price: 39, packedLb: 2, packedRange: '1–2 lb', L: 10, W: 14, H: 4 },
-    large: { id: 'large', label: 'Large', price: 60, packedLb: 4, packedRange: '3–4 lb', L: 14, W: 18, H: 4 }
+    small: { id: 'small', label: 'Medium', packedLb: 2, packedRange: '1–2 lb', L: 10, W: 14, H: 4 },
+    large: { id: 'large', label: 'Large', packedLb: 4, packedRange: '3–4 lb', L: 14, W: 18, H: 4 }
   };
   // Packing, dim-weight and rates (see SHIPPING-PLAN.md). Box sizes, packed weights and carton packing were confirmed by Joe on Dec 1, 2026.
   // UPS 2nd Day Air: Pirate Ship's public rate calculator bills dimensional weight at L×W×H / 166
@@ -177,6 +181,10 @@
   function saveCart() { localStorage.setItem(CART_KEY, JSON.stringify(cart)); }
   function product(id) { return PRODUCTS.filter(function (p) { return p.id === id; })[0]; }
   function sizeOf(sizeId) { return SIZES[sizeId] || null; }
+  function priceOf(p, size) {
+    if (p && p.prices && p.prices[size.id] != null) return p.prices[size.id];
+    return size.id === 'large' ? 60 : 39;
+  }
   function cubeIn(size) { return size.L * size.W * size.H; }
   function lines() {
     return Object.keys(cart).map(function (key) {
@@ -184,11 +192,11 @@
       var p = product(parts.id);
       var size = sizeOf(parts.size);
       var q = cart[key];
-      return p && size && q > 0 ? { key: key, p: p, size: size, q: q } : null;
+      return p && size && q > 0 ? { key: key, p: p, size: size, q: q, price: priceOf(p, size) } : null;
     }).filter(Boolean);
   }
   function subtotal() {
-    return lines().reduce(function (s, l) { return s + l.size.price * l.q; }, 0);
+    return lines().reduce(function (s, l) { return s + l.price * l.q; }, 0);
   }
   function round1(n) { return Math.round(n * 10) / 10; }
   function round2(n) { return Math.round(n * 100) / 100; }
@@ -360,7 +368,7 @@
         return '<label class="size-opt">' +
           '<input type="radio" name="size-' + p.id + '" value="' + sid + '" data-size="' + p.id + '"' + checked + '>' +
           '<span class="size-card"><strong>' + s.label + '</strong>' +
-          '<span class="size-price">' + money(s.price) + '</span></span></label>';
+          '<span class="size-price">' + money(priceOf(p, s)) + '</span></span></label>';
       }).join('') +
       '</div>';
   }
@@ -415,8 +423,8 @@
       box.innerHTML = items.map(function (l) {
         return '<div class="cart-line"><div><strong>' + l.p.name + '</strong>' +
           '<div class="meta">' + l.size.label + '<br>' +
-          l.q + ' × ' + money(l.size.price) + ' · ' + l.size.packedLb + ' lb packed each</div></div>' +
-          '<div>' + money(l.size.price * l.q) + '<br><button type="button" data-remove="' + l.key + '">Remove</button></div></div>';
+          l.q + ' × ' + money(l.price) + ' · ' + l.size.packedLb + ' lb packed each</div></div>' +
+          '<div>' + money(l.price * l.q) + '<br><button type="button" data-remove="' + l.key + '">Remove</button></div></div>';
       }).join('');
     }
     box.onclick = function (e) {
@@ -436,7 +444,7 @@
       counts[k] = (counts[k] || 0) + 1;
     });
     return Object.keys(counts).map(function (k) {
-      return counts[k] + ' × ' + k;
+      return (counts[k] === 1 && /^\d/.test(k)) ? k : (counts[k] + ' × ' + k);
     }).join(' + ');
   }
   function packDetail(result) {
@@ -527,7 +535,7 @@
         sku: l.p.id + ':' + l.size.id,
         category: 'PHYSICAL_GOODS',
         quantity: String(l.q),
-        unit_amount: { currency_code: 'USD', value: money2(l.size.price) }
+        unit_amount: { currency_code: 'USD', value: money2(l.price) }
       };
     });
   }
