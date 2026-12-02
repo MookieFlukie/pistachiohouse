@@ -7,8 +7,7 @@
   var PRODUCTS = [
     { id: 'assorted-baklava', name: 'Assorted Baklava with Pistachio', image: 'images/shop-assorted-baklava.webp', imagePos: '50% 8%', alt: 'Assorted baklava and pastries in a foil tray, including pistachio nests, baklava squares, and finger rolls', desc: 'Layers of flaky pastry, filled with chopped nuts, with at least one line of pistachio.' },
     { id: 'pistachio-baklava', name: 'Pistachio Baklava', image: 'images/shop-pistachio-baklava.webp', imagePos: '50% 30%', alt: 'Pistachio baklava squares in a foil pan, topped with crushed pistachios', desc: 'Layers of flaky pastry filled with crushed pistachios and sweet syrup, cut into squares.' },
-    { id: 'dubai-baklava', name: 'Dubai Chocolate Baklava', image: 'images/shop-birds-nest-baklava.webp', imagePos: 'center', alt: "Close-up of pistachio bird's nest baklava with flaky phyllo folded around pistachios", desc: 'Layers of flaky pastry, nuts, and rich chocolate filling, with chopped pistachios.' },
-    { id: 'gift-box', name: 'Dessert Gift Box', image: 'images/shop-gift-box.webp', imagePos: '50% 12%', alt: 'Pistachio House boxed assortment of zlabia and datli in a labeled foil tray', desc: 'A boxed assortment of zlabia and datli, packed for gifting. Crisp, syrup-soaked zlabia and tender datli, ready to share.' }
+    { id: 'dubai-baklava', name: 'Dubai Chocolate Baklava', image: 'images/shop-birds-nest-baklava.webp', imagePos: 'center', alt: "Close-up of pistachio bird's nest baklava with flaky phyllo folded around pistachios", desc: 'Layers of flaky pastry, nuts, and rich chocolate filling, with chopped pistachios.' }
   ];
   var SIZES = {
     small: { id: 'small', label: 'Small', price: 39, packedLb: 2, packedRange: '1–2 lb', L: 10, W: 14, H: 4 },

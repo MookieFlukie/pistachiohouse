@@ -1,8 +1,8 @@
 # Shipping & checkout plan (preview)
 
-Pistachio House can stay on the existing free GitHub Pages site and add a Shop page for baklava and boxed sweets / gift boxes only. This is a plan for that, not a live change.
+Pistachio House can stay on the existing free GitHub Pages site and add a Shop page for baklava only. This is a plan for that, not a live change.
 
-**Joe’s rules:** only baklava and boxed sweets or gift boxes ship; two box sizes (Small 10×14×4 in at $39, Large 14×18×4 in at $60, same price for every kind); two or more items ship together in one carton; rates by packed weight, box size, and distance; free shipping over $150 for closer zones only (see below); ship Mon–Wed only, by 2-day; lower 48 states only (no AK/HI); no cold packs. Payment choice: Venmo through PayPal Business (account not created yet).
+**Joe’s rules:** only baklava ships; two box sizes (Small 10×14×4 in at $39, Large 14×18×4 in at $60, same price for every kind); two or more items ship together in one carton; rates by packed weight, box size, and distance; free shipping over $150 for closer zones only (see below); ship Mon–Wed only, by 2-day; lower 48 states only (no AK/HI); no cold packs. Payment choice: Venmo through PayPal Business (account not created yet).
 
 ## Recommendation
 
@@ -110,7 +110,7 @@ USPS PME uses the 1–40 lb Commercial table in `shop.js` (for example 2 lb: zon
 
 ### Box sizes, prices, and dimensional weight
 
-Joe provided two sizes, used for every shippable item (baklava and the Dessert Gift Box, which contains zlabia and datli):
+Joe provided two sizes, used for every baklava item:
 
 | Size | Dimensions | Price | Packed weight (Joe) | Weight used in quotes |
 |---|---|---|---|---|
@@ -203,13 +203,13 @@ Michigan’s rate is **6%**, with no local sales tax. The preview adds a sales-t
 
 **Out-of-state shipments:** Michigan tax is not due when the customer receives the goods outside Michigan. Sales are sourced to the place where the purchaser (or the purchaser’s designee) receives the product, not to the shop just because the carrier picks up in West Bloomfield. ([MCL 205.69](http://www.legislature.mi.gov/mileg.aspx?page=getObject&objectName=mcl-205-69)) Shipments the business delivers to an out-of-state purchaser are deducted as interstate commerce; keep the shipping records. (Michigan Treasury [Form 5099 instructions](https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/MTO/TY2026/5099_inst.pdf), interstate commerce line.) The destination state may impose its own use tax; this preview does not collect other states’ tax (that would depend on nexus there).
 
-**Food taxability:** “Food and food ingredients” are generally exempt. “Prepared food” is taxable, but **bakery items sold without eating utensils** are excluded from prepared food. The statute’s bakery examples include pastries, cakes, bars, and cookies. ([MCL 205.54g](http://www.legislature.mi.gov/mileg.aspx?page=getObject&objectName=mcl-205-54g); [Revenue Administrative Bulletin 2026-2](https://www.michigan.gov/taxes/rep-legal/rab/2026-revenue-administrative-bulletins/revenue-administrative-bulletin-2026-2), approved Jan 29, 2026, replacing RAB 2024-13.) Candy is also generally treated as food in Michigan, and preparations that contain flour are not “candy.” Baklava and similar boxed sweets shipped without utensils are treated as exempt bakery items in this preview, including for Michigan ZIP codes. The 6% rate would apply only to taxable goods received in Michigan (for example, if a future item is prepared food, or if utensils are provided with the sale).
+**Food taxability:** “Food and food ingredients” are generally exempt. “Prepared food” is taxable, but **bakery items sold without eating utensils** are excluded from prepared food. The statute’s bakery examples include pastries, cakes, bars, and cookies. ([MCL 205.54g](http://www.legislature.mi.gov/mileg.aspx?page=getObject&objectName=mcl-205-54g); [Revenue Administrative Bulletin 2026-2](https://www.michigan.gov/taxes/rep-legal/rab/2026-revenue-administrative-bulletins/revenue-administrative-bulletin-2026-2), approved Jan 29, 2026, replacing RAB 2024-13.) Candy is also generally treated as food in Michigan, and preparations that contain flour are not “candy.” Baklava shipped without utensils is treated as an exempt bakery item in this preview, including for Michigan ZIP codes. The 6% rate would apply only to taxable goods received in Michigan (for example, if a future item is prepared food, or if utensils are provided with the sale).
 
 ## Confirmed by Joe (Dec 1, 2026)
 
-- **Box sizes and packed weights:** Small 10×14×4 in at 2 lb ($39) and Large 14×18×4 in at 4 lb ($60), for every shippable item.
+- **Box sizes and packed weights:** Small 10×14×4 in at 2 lb ($39) and Large 14×18×4 in at 4 lb ($60), for every baklava item.
 - **Carton packing:** the stock carton sizes, how Small and Large boxes stack inside them, and carton weights (2 lb per Small + 4 lb per Large + the carton and about 0.5 lb of fill).
-- **Dessert Gift Box contents:** zlabia and datli. The gift box uses the same Small ($39) and Large ($60) sizes as the baklava items.
+- The Dessert Gift Box was removed from the shop (Joe, Dec 1, 2026). The shop sells baklava only.
 
 ## Still open
 

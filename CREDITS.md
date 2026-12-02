@@ -29,6 +29,5 @@ Shop product photos on the `shipping-preview` branch are also Joe's own Pistachi
 | images/shop-assorted-baklava.webp | Assorted Baklava with Pistachio | 05 — real phone photo of a mixed pastry tray |
 | images/shop-pistachio-baklava.webp | Pistachio Baklava | 07 — pistachio baklava squares in a foil pan |
 | images/shop-birds-nest-baklava.webp | Dubai Chocolate Baklava | 02 — bird's nest close-up (replaces the Wikimedia Commons photo) |
-| images/shop-gift-box.webp | Dessert Gift Box | 09 — real boxed assortment with the Pistachio House label |
 
-Unused photos from that set were not added to the shop (no matching ship-eligible product, or a better real photo was already used): 01 bird's nest tray; 03, 11, 12 kunafa; 04 finger rolls; 06, 08, 13 styled mixed trays; 10 and 15 boxed assortments with blue cups (10 is a real labeled box and a strong gift-box alternate); 14 walnut baklava bites; 16 assortment with rounds. None of the 16 photos clearly shows Dubai chocolate filling.
+Unused photos from that set were not added to the shop (no matching ship-eligible product, or a better real photo was already used): 01 bird's nest tray; 03, 11, 12 kunafa; 04 finger rolls; 06, 08, 13 styled mixed trays; 09, 10 and 15 boxed assortments (09 and 10 are real labeled boxes; the Dessert Gift Box was removed from the shop); 14 walnut baklava bites; 16 assortment with rounds. None of the 16 photos clearly shows Dubai chocolate filling.
