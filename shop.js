@@ -10,7 +10,7 @@
     { id: 'dubai-baklava', name: 'Dubai Chocolate Baklava', image: 'images/shop-birds-nest-baklava.webp', imagePos: 'center', alt: "Close-up of pistachio bird's nest baklava with flaky phyllo folded around pistachios", desc: 'Layers of flaky pastry, nuts, and rich chocolate filling, with chopped pistachios.' }
   ];
   var SIZES = {
-    small: { id: 'small', label: 'Small', price: 39, packedLb: 2, packedRange: '1–2 lb', L: 10, W: 14, H: 4 },
+    small: { id: 'small', label: 'Medium', price: 39, packedLb: 2, packedRange: '1–2 lb', L: 10, W: 14, H: 4 },
     large: { id: 'large', label: 'Large', price: 60, packedLb: 4, packedRange: '3–4 lb', L: 14, W: 18, H: 4 }
   };
   // Packing, dim-weight and rates (see SHIPPING-PLAN.md). Box sizes, packed weights and carton packing were confirmed by Joe on Dec 1, 2026.
@@ -144,12 +144,12 @@
         var id=bits[0];
         var size='small';
         var qty=1;
-        if(bits[1] === 'small' || bits[1] === 'large'){
-          size=bits[1];
+        if(bits[1] === 'small' || bits[1] === 'medium' || bits[1] === 'large'){
+          size=bits[1] === 'medium' ? 'small' : bits[1];
           qty=Math.max(1, parseInt(bits[2],10)||1);
         } else {
           qty=Math.max(1, parseInt(bits[1],10)||1);
-          if(bits[2] === 'small' || bits[2] === 'large') size=bits[2];
+          if(bits[2] === 'small' || bits[2] === 'medium' || bits[2] === 'large') size=bits[2] === 'medium' ? 'small' : bits[2];
         }
         if(product(id) && SIZES[size]) {
           var key=cartKey(id, size);
@@ -178,7 +178,6 @@
   function product(id) { return PRODUCTS.filter(function (p) { return p.id === id; })[0]; }
   function sizeOf(sizeId) { return SIZES[sizeId] || null; }
   function cubeIn(size) { return size.L * size.W * size.H; }
-  function dimsLabel(size) { return size.L + '×' + size.W + '×' + size.H + ' in'; }
   function lines() {
     return Object.keys(cart).map(function (key) {
       var parts = parseKey(key);
@@ -258,11 +257,11 @@
   function uspsDimLb(p) { return volume(p) > USPS_DIM_MIN_CUIN ? Math.ceil(volume(p) / USPS_DIM_DIVISOR) : 0; }
   function uspsBillableLb(p) { return Math.max(Math.ceil(p.actualLb), uspsDimLb(p)); }
   function pkgLabel(p) {
+    if (p.kind === 'box') return p.nL ? 'Large' : 'Medium';
     var parts = [];
     if (p.nL) parts.push(p.nL + ' Large');
-    if (p.nS) parts.push(p.nS + ' Small');
-    var box = p.kind === 'carton' ? (p.L + '×' + p.W + '×' + p.H + ' in carton') : ((p.nL ? 'Large' : 'Small') + ' box ' + p.L + '×' + p.W + '×' + p.H + ' in');
-    return box + ' (' + parts.join(' + ') + ')';
+    if (p.nS) parts.push(p.nS + ' Medium');
+    return parts.join(' + ');
   }
   function prefixState(zip3) {
     for (var i = 0; i < PREFIX.length; i++) {
@@ -361,7 +360,6 @@
         return '<label class="size-opt">' +
           '<input type="radio" name="size-' + p.id + '" value="' + sid + '" data-size="' + p.id + '"' + checked + '>' +
           '<span class="size-card"><strong>' + s.label + '</strong>' +
-          '<span class="size-dims">' + dimsLabel(s) + '</span>' +
           '<span class="size-price">' + money(s.price) + '</span></span></label>';
       }).join('') +
       '</div>';
@@ -416,7 +414,7 @@
     } else {
       box.innerHTML = items.map(function (l) {
         return '<div class="cart-line"><div><strong>' + l.p.name + '</strong>' +
-          '<div class="meta">' + l.size.label + ' (' + dimsLabel(l.size) + ')<br>' +
+          '<div class="meta">' + l.size.label + '<br>' +
           l.q + ' × ' + money(l.size.price) + ' · ' + l.size.packedLb + ' lb packed each</div></div>' +
           '<div>' + money(l.size.price * l.q) + '<br><button type="button" data-remove="' + l.key + '">Remove</button></div></div>';
       }).join('');
@@ -520,12 +518,12 @@
     document.getElementById('paypal-buttons').hidden = true;
     setPayNote(PAUSED_NOTE + (why ? ' (' + why + ')' : ''), true);
   }
-  // Items as PayPal shows them to the buyer and to Joe: name + size + dimensions, quantity, unit price.
+  // Items as PayPal shows them to the buyer and to Joe: name + size, quantity, unit price.
   function paypalItems() {
     return lines().map(function (l) {
       return {
-        name: clip(l.p.name + ' – ' + l.size.label + ' (' + dimsLabel(l.size) + ')', 127),
-        description: clip(l.size.label + ' box, ' + dimsLabel(l.size), 127),
+        name: clip(l.p.name + ' – ' + l.size.label, 127),
+        description: clip(l.size.label, 127),
         sku: l.p.id + ':' + l.size.id,
         category: 'PHYSICAL_GOODS',
         quantity: String(l.q),
